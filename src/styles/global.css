@@ -119,4 +119,8 @@ a:hover .art img { transform: scale(1.03); }
 .js [data-reveal].in { opacity: 1; transform: none; }
 
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
 
