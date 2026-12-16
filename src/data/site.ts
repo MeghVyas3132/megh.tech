@@ -106,6 +106,35 @@ export const projects: Project[] = [
     next: "Built at ETHGlobal Mumbai in November 2026. It runs on test networks for now and has not been audited yet.",
     links: [{ label: 'Live site', href: 'https://floor.aexiz.in' }, { label: 'Source', href: 'https://github.com/MeghVyas3132/Floor.eth' }],
   },
+  {
+    slug: 'trikal',
+    name: 'Trikal.eth',
+    tag: 'Agents',
+    year: '2026',
+    color: '#2f7f7a',
+    alt: 'Diagram: the price moves away from where the money sits, the rule moves the money to follow it, and each decision is written to a public log.',
+    body: "Two AI agents compete with a simple rule to manage a crypto pool.",
+    stack: ['Hedera', 'Solidity', 'ERC-8004', 'ENS'],
+    intro: "Can an AI manage money better than a simple rule? Trikal lets two AI agents and one plain rule compete on the same pool. Whoever has the better public record gets to manage it.",
+    how: [
+      { k: "Read", t: "Every 4 hours, all three look at the live price and how much it has been moving." },
+      { k: "Decide", t: "Each one decides: is it worth paying a small fee to move the money, or better to wait?" },
+      { k: "Write it down", t: "Every decision is saved on a public blockchain, with the reason. Nobody can edit it later." },
+      { k: "Act", t: "The leader's choice is followed after a 60-second wait and a safety check. If it breaks the owner's limits, it is refused." },
+    ],
+    facts: [
+      { n: "0.3%", l: "is what each move costs, so it has to earn more than that" },
+      { n: "267", l: "rounds in the first test" },
+      { n: "85", l: "automated tests on the code" },
+    ],
+    decisions: [
+      { k: "The simple rule starts in charge", t: "An AI only takes over after it proves, in public, that it makes better choices." },
+      { k: "I said how I would test it first", t: "In the first test, the AI lost to the rule because it moved too often. The second version fixes that." },
+      { k: "Limits the AI cannot break", t: "The owner sets the limits. Any move outside them is refused, and the refusal is public too." },
+    ],
+    next: "Running on Hedera's test network and scored every 4 hours. No real money is involved.",
+    links: [{ label: 'Live site', href: 'https://trikal.aexiz.in' }, { label: 'Source', href: 'https://github.com/MeghVyas3132/Trikal.eth' }],
+  },
 ];
 
 export const zyphron = projects[0];
