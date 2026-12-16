@@ -58,10 +58,22 @@ img { display: block; max-width: 100%; height: auto; }
 .wrap { max-width: 1520px; margin: 0 auto; padding: 0 var(--pad); }
 
 /* Type */
+.dsp {
+  font-family: var(--display);
+  font-stretch: 62.5%;
+  font-weight: 750;
+  text-transform: uppercase;
+  line-height: .92;
+  letter-spacing: -.005em;
+  margin: 0;
+}
 /* The condensed capitals are for headlines only. Everything you read is set in Newsreader. */
+.h2 { font-size: clamp(42px, 4.8vw, 68px); border-bottom: var(--rule); padding-bottom: .12em; }
+.cq { font-family: var(--text); font-weight: 420; letter-spacing: -.012em; line-height: 1.18; margin: 0; }
 .soft { color: var(--ink-soft); }
 .it { font-style: italic; }
 .ruled { border-bottom: var(--rule); padding-bottom: .06em; }
+.lede { font-size: clamp(21px, 1.6vw, 24px); line-height: 1.42; margin: 0; }
 
 
 
