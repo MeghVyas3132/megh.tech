@@ -1,4 +1,5 @@
 // Footer keyboard: types a hello by itself, then hands over to the visitor.
+import { isCommand, runCommand } from './eggs';
 import { reduced } from './rift';
 
 const HELLOS = ['hi megh', 'i have a role for you', 'can you look at my server', 'lets build something'];
@@ -80,6 +81,7 @@ function setup() {
     e.preventDefault();
     const text = input.value.trim();
     if (!text) { input.focus(); return; }
+    if (isCommand(text)) { input.value = ''; input.blur(); runCommand(text); return; }
     location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Hello from megh.tech')}&body=${encodeURIComponent(text)}`;
   }, on);
 
