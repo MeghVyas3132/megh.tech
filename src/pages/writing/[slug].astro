@@ -37,6 +37,16 @@ const item = (p: typeof post) => ({ href: `/writing/${p.id}/`, title: cards[p.id
       <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
     </nav>
     <article class="prose"><Content /></article>
+    <aside class="facts">
+      <p class="q">&ldquo;{c.quote}&rdquo;</p>
+      <dl>
+        <div><dt>Project</dt><dd>{c.name}</dd></div>
+        <div><dt>The fix</dt><dd>{prs.map((m) => <a href={m.href} target="_blank" rel="noopener">#{m.href.split('/').pop()}</a>)}</dd></div>
+        <div><dt>Accepted</dt><dd><time datetime={c.merged}>{fmt.format(new Date(c.merged))}</time></dd></div>
+        <div><dt>Reading time</dt><dd>{mins} min</dd></div>
+        <div><dt>About</dt><dd>{tags.filter((t) => t !== 'opensource').slice(0, 3).join(', ')}</dd></div>
+      </dl>
+    </aside>
   </div>
 </Base>
 <style>
