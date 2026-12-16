@@ -94,6 +94,27 @@ const [zyphron, ...others] = projects;
     </div>
   </section>
 
+  <!-- Upstream -->
+  <section id="writing" class="up">
+    <h2 class="dsp h2" data-reveal>Open source</h2>
+    <p class="lede up-txt" data-reveal>I fix bugs in free tools that many companies rely on: OpenTelemetry, Grafana and Open Policy Agent. I wrote a short story about each one.</p>
+    <div class="acc" data-reveal>
+      {posts.map((p) => {
+        const c = cards[p.id];
+        return (
+          <a class="card" href={`/writing/${p.id}/`}>
+            <div class="card-in">
+              <p class="q">&ldquo;{c.quote}&rdquo;</p>
+              <div class="who">
+                <span class="av">{c.ini}</span>
+                <span><b>{c.name}</b><span class="who-p soft">{c.pr}</span></span>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -143,5 +164,21 @@ const [zyphron, ...others] = projects;
   .way-pic { aspect-ratio: 4 / 5; }
   .way-say { font-size: clamp(30px, 3.5vw, 50px); max-width: 24ch; }
   .way-b { margin: 16px 0 0; max-width: 60ch; }
+
+  /* Upstream: a deck. Every card runs on under the next one, and the last runs off the page. */
+  .up-txt { margin-top: 18px; max-width: 62ch; }
+  .acc { display: flex; margin-top: 28px; height: 320px; /* runs off the right edge of the sheet */ margin-right: calc(-1 * (var(--pad) + max(0px, (100vw - 1520px) / 2))); }
+  .card { position: relative; display: block; flex: 1 1 0; min-width: 0; margin-left: -34px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: -7px 0 16px rgba(60, 44, 20, .16); overflow: hidden; transition: flex-grow .9s var(--ease), background-color .4s; }
+  .card:first-child { margin-left: 0; flex-grow: 2.4; background: var(--card-on); }
+  .acc:hover .card, .acc:focus-within .card { flex-grow: 1; background: var(--card); }
+  .acc .card:hover, .acc .card:focus-visible { flex-grow: 2.4; background: var(--card-on); }
+  .card::before { content: ""; position: absolute; inset: 10px -60px 10px 10px; border: 1px dashed rgba(29, 28, 26, .55); border-radius: 6px; pointer-events: none; }
+  .card:last-child { border-right: 0; border-radius: 12px 0 0 12px; }
+  .card-in { position: absolute; inset: 0; width: min(650px, calc((100vw + 136px) * .375 - 34px)); padding: 30px 30px 30px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+  .q { margin: 0; font-size: clamp(23px, 2.15vw, 32px); font-weight: 400; line-height: 1.28; letter-spacing: -.01em; }
+  .who { display: flex; align-items: center; gap: 14px; line-height: 1.3; }
+  .av { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 15px; font-weight: 600; }
+  .who b, .who-p { display: block; white-space: nowrap; }
+  .who-p { font-size: 17px; }
 
 </style>
