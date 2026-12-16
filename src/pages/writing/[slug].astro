@@ -84,7 +84,13 @@ const item = (p: typeof post) => ({ href: `/writing/${p.id}/`, title: cards[p.id
   .prose :global(a) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .prose :global(a:hover) { color: var(--accent); }
   .prose :global(strong) { font-weight: 600; }
+  .prose :global(code) { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .78em; }
+  .prose :global(:not(pre) > code) { background: var(--tint); padding: .08em .28em; border-radius: 3px; overflow-wrap: anywhere; }
+  .prose :global(pre) { background: var(--tint) !important; border-left: 4px solid var(--ink); padding: 14px 18px; overflow-x: auto; font-size: 16px; line-height: 1.5; margin: 0 0 .95em; }
+  .prose :global(pre code) { font-size: inherit; }
   .prose :global(blockquote) { margin: 0 0 .8em; padding-left: 18px; border-left: 4px solid var(--ink); font-style: italic; }
+  .prose :global(table) { border-collapse: collapse; width: 100%; font-size: 18px; margin: 0 0 1em; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { border-bottom: var(--rule); padding: 7px 12px 7px 0; text-align: left; }
   .cols + :global(.more) { margin-top: 0; }
 
   @media (max-width: 1080px) {
