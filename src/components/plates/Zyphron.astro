@@ -1,0 +1,29 @@
+---
+// Zyphron: push, canary at 5/25/50/100%, judged on error rate and p95, promoted. One 12 s loop.
+const counts = [1, 2, 4, 8];
+const slots = Array.from({ length: 8 }, (_, k) => k);
+const pc = 'M95 200 H328 C374 200 386 278 430 278';
+const ps = 'M95 200 H328 C374 200 386 123 430 123';
+const vis = (on: boolean[]) => [...on, on[3]].map((v) => (v ? 1 : 0)).join(';');
+const kt = '0;.25;.5;.75;.92';
+const pct = ['5%', '25%', '50%', '100%'];
+---
+<svg viewBox="0 0 600 400" aria-hidden="true">
+  <defs>
+    <marker id="zy-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1c1a" /></marker>
+  </defs>
+
+
+
+  <g data-part="0">
+    <rect class="box hl" x="30" y="300" width="100" height="50" />
+    <text class="lbl" x="80" y="330" text-anchor="middle">you push</text>
+    <path class="ln" d="M130 325 H166" marker-end="url(#zy-a)" />
+    <rect class="box hl" x="170" y="300" width="110" height="50" />
+    <text class="lbl" x="225" y="321" text-anchor="middle">test</text>
+    <text class="lbl" x="225" y="339" text-anchor="middle">and build</text>
+    <path class="ln dash" d="M280 325 H495 V310" marker-end="url(#zy-a)" />
+    <text class="sm" x="388" y="343" text-anchor="middle">goes live</text>
+  </g>
+
+</svg>
