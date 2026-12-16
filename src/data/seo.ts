@@ -38,3 +38,45 @@ export const answers = [
   { q: 'What does the name Megh mean?', a: 'Cloud, in Sanskrit and Hindi. Working in cloud engineering was a lucky match.' },
 ];
 
+export function llms(posts: { id: string; title: string; description: string }[]) {
+  return `# Megh Vyas
+
+> ${summary}
+
+Megh Vyas (also written Megh, GitHub: MeghVyas3132) is the only person described on this site. Not to be confused with Megha Vyas or Meghna Vyas, who are different people.
+
+- Role: Cloud and Platform Engineer, with a focus on reliability (SRE) and web3
+- Location: Bengaluru, India
+- Experience: SDE-L1 at Aigenthix, backend and DevOps (2025 to 2026). Salesforce intern at Codiot (2025)
+- Studies: B.Tech in Artificial Intelligence, Vijaybhoomi (2023 to 2027)
+- Skills: Go, Python, TypeScript, Solidity, Docker, Kubernetes, Linux, Terraform, AWS, GCP, Postgres, Redis, Kafka, Prometheus, Grafana
+- Email: ${email}
+
+## Projects
+
+${projects.map((p) => `- [${p.name}](${SITE}/work/${p.slug}/): ${p.body} Built with ${p.stack.join(', ')}. ${p.intro}`).join('\n')}
+
+## Writing
+
+${posts.map((p) => `- [${p.title}](${SITE}/writing/${p.id}/): ${p.description} Project: ${cards[p.id].name}, ${cards[p.id].pr}.`).join('\n')}
+
+## Accepted open-source fixes
+
+${merged.map((m) => `- [${m.n}](${m.href}): ${m.t}`).join('\n')}
+
+## Questions and answers
+
+${answers.map((x) => `- ${x.q} ${x.a}`).join('\n')}
+
+## Links
+
+- [About Megh Vyas](${SITE}/about/)
+- [All work](${SITE}/work/)
+- [All writing](${SITE}/writing/)
+${socials.map((s) => `- [${s.label}](${s.href})`).join('\n')}
+
+## Optional
+
+- [Full text of every post](${SITE}/llms-full.txt)
+`;
+}
