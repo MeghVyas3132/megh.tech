@@ -89,6 +89,55 @@ function confetti() {
   });
 }
 
+/* ---------- Konami: the monsoon ---------- */
+let raining = false;
+export function monsoon() {
+  if (raining) return;
+  if (reduced()) { note('Monsoon mode. It is raining, gently, in your imagination.'); return; }
+  raining = true;
+  note('Megh means cloud. You asked for it.');
+  const END = 10, P = 4;
+  const clouds = Array.from({ length: Math.ceil(innerWidth / 190) + 1 }, (_, i) => ({ at: i / Math.ceil(innerWidth / 190), y: -6 + Math.random() * 60, s: 8 + Math.floor(Math.random() * 5), side: i % 2 ? 1 : -1, d: Math.random() * 0.7 }));
+  const drop = (y = -20) => ({ x: Math.random() * innerWidth, y, v: 620 + Math.random() * 520, l: 8 + Math.random() * 14, c: [WINE, WINE, INK, TAN][Math.floor(Math.random() * 4)] });
+  const drops: ReturnType<typeof drop>[] = [];
+  const splash: { x: number; y: number; vx: number; vy: number; t: number }[] = [];
+  const ease = (x: number) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3;
+  draw((c, t, dt, w, h) => {
+    const inn = ease(t / 1.8), out = ease((t - END) / 1.8), here = inn - out;
+    c.fillStyle = INK; c.globalAlpha = 0.16 * here; c.fillRect(0, 0, w, h);
+    // one soft flash, once
+    if (t > 4 && t < 4.35) { c.fillStyle = '#fff6df'; c.globalAlpha = 0.34 * (1 - (t - 4) / 0.35); c.fillRect(0, 0, w, h); }
+    c.globalAlpha = 1;
+    const want = t > 1.2 && t < END - 0.5 ? Math.min(260, w / 5) : 0;
+    while (drops.length < want && Math.random() < 0.85) drops.push(drop(40 + Math.random() * 50));
+    const level = 22 * ease((t - 2) / 6) * (1 - out), top = (x: number) => h - level - Math.round(Math.sin(x / 60 + t * 2.4) * 1.5) * P;
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i];
+      d.y += d.v * dt;
+      c.fillStyle = d.c;
+      c.fillRect(Math.round(d.x / P) * P, Math.round(d.y / P) * P, P, d.l);
+      if (d.y > top(d.x) - d.l) {
+        for (let s = 0; s < 2; s++) splash.push({ x: d.x, y: top(d.x), vx: (Math.random() - 0.5) * 160, vy: -90 - Math.random() * 110, t: 0 });
+        if (want) drops[i] = drop(40 + Math.random() * 50); else drops.splice(i, 1);
+      }
+    }
+    c.fillStyle = WINE;
+    for (let i = splash.length - 1; i >= 0; i--) {
+      const s = splash[i];
+      s.t += dt; s.vy += 620 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      if (s.t > 0.4) splash.splice(i, 1); else c.fillRect(Math.round(s.x / P) * P, Math.round(s.y / P) * P, P, P);
+    }
+    if (level > 1) { c.globalAlpha = 0.86; for (let x = 0; x < w; x += P * 3) c.fillRect(x, top(x), P * 3, h); c.globalAlpha = 1; }
+    for (const k of clouds) {
+      const go = ease((t - k.d) / 1.6) - ease((t - END - k.d * 0.6) / 1.6), home = k.at * w - k.s * 9;
+      const x = Math.round((home + k.side * (1 - go) * (w * 0.7 + 200) + Math.sin(t * 0.7 + k.at * 9) * 10) / P) * P, y = Math.round(k.y / P) * P;
+      for (const p of pixels) { c.fillStyle = p.c; c.fillRect(x + p.x * k.s, y + p.y * k.s, k.s, k.s); }
+    }
+    raining = t < END + 2.6;
+    return raining;
+  });
+}
+
 /* ---------- a short line at the bottom of the screen ---------- */
 function note(text: string) {
   document.querySelector('.egg-note')?.remove();
