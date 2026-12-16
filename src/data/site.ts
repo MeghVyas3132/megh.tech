@@ -170,4 +170,5 @@ export const experience = [
 
 // Accordion cards, keyed by post id (file name without the number prefix).
 export const cards: Record<string, { quote: string; name: string; pr: string; ini: string; merged: string }> = {
+  'opa-fmt-changed-my-policy': { quote: 'A tidy-up tool should change how code looks. This one changed what it did.', name: 'Open Policy Agent', pr: 'PRs #9716 and #9752, merged', ini: 'OPA', merged: '2026-12-10' },
 };
