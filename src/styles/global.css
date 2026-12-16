@@ -106,6 +106,9 @@ a:hover .art img { transform: scale(1.03); }
   font-size: 17px;
   font-weight: 400;
 }
+/* Megh means cloud: the logo, and the line that explains it. */
+.mast .brand { display: block; padding: 8px 10px 0; }
+.mast .def b { font-weight: 600; }
 .mast nav { justify-self: end; display: flex; gap: 28px; }
 .mast nav a, .link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); }
 .mast nav a:hover, .link:hover, .mast nav a[aria-current] { background-size: 100% 1px; }

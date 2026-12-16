@@ -1,0 +1,16 @@
+---
+import { pixels } from '../data/cloud';
+const rain = [[4, 0], [6, 2], [8, 4], [11, 1], [13, 3]];
+---
+<svg class="cloud" viewBox="0 0 19 15" width="57" height="45" shape-rendering="crispEdges" aria-hidden="true">
+  <g class="rain">{rain.map(([x, d]) => <rect x={x} y="10" width="1" height="1" style={`--d:${d}`} />)}</g>
+  <g class="puff">{pixels.map((p) => <rect x={p.x} y={p.y} width="1.02" height="1.02" fill={p.c} />)}</g>
+</svg>
+<style>
+  .cloud { display: block; overflow: visible; }
+  .puff { transition: transform .5s var(--ease); }
+  .rain rect { fill: var(--wine); opacity: 0; }
+  :global(a:hover) .puff, :global(a:focus-visible) .puff { transform: translateY(-1px); }
+  :global(a:hover) .rain rect, :global(a:focus-visible) .rain rect { animation: drip .75s calc(var(--d) * 130ms) linear infinite; }
+  @keyframes drip { 0% { opacity: 0; transform: translateY(-1px); } 15%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(5px); } }
+</style>

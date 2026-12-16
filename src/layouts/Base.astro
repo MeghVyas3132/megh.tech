@@ -5,6 +5,7 @@ import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '../styles/global.css';
 import displayLatin from '@fontsource-variable/noto-serif-display/files/noto-serif-display-latin-wdth-normal.woff2?url';
+import Cloud from '../components/Cloud.astro';
 
 import { SITE, keywords, person, summary, website } from '../data/seo';
 
@@ -44,6 +45,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <canvas id="rift" aria-hidden="true" transition:persist></canvas>
   <div class="wrap">
     <header class="mast">
+      <span class="def"><b>Megh</b> <i>(n.)</i> cloud. Also an engineer.</span>
+      <a class="brand" href="/" aria-label="Megh Vyas, home"><Cloud /></a>
       <nav aria-label="Main">
         {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
         <a href="/#contact">Contact</a>
@@ -61,6 +64,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 <style>
   .end { height: clamp(48px, 5vw, 80px); }
+  @media (max-width: 720px) { .mast > .def { display: none; } }
   .skip { position: absolute; left: 12px; top: -60px; z-index: 5; background: var(--ink); color: var(--paper); padding: 8px 14px; }
   .skip:focus-visible { top: 12px; }
 </style>
