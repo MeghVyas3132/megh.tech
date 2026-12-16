@@ -1,6 +1,26 @@
 .egg-cv { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 5; pointer-events: none; image-rendering: pixelated; }
 .egg-fall { overflow: hidden; }
 
+.egg-htop { position: fixed; inset: 0; z-index: 7; overflow: auto; background: var(--ink); color: #ece2cd; padding: clamp(14px, 3vw, 40px); font: 400 clamp(12px, 1.15vw, 16px)/1.5 ui-monospace, 'SF Mono', Menlo, monospace; outline: none; display: flex; flex-direction: column; animation: egg-in .4s var(--ease); }
+.h-top { display: grid; grid-template-columns: auto 1fr; gap: 12px 60px; margin-bottom: 20px; }
+.h-bar { white-space: pre; }
+.h-bar b { display: inline-block; width: 4ch; color: #f2cf78; font-weight: 400; }
+.h-bar i { font-style: normal; }
+.h-bar .a { color: #a9d0ad; } .h-bar .b { color: #eda0a3; } .h-bar .c { color: #4a463e; }
+.h-bar span { color: #b3a88f; }
+.h-info p { margin: 0; } .h-info b { color: #f2cf78; font-weight: 600; }
+.h-head, .h-row { display: grid; grid-template-columns: 6ch 9ch 7ch 7ch minmax(0, 1fr); gap: 1ch; padding: 3px 8px; text-align: left; }
+.h-head { background: var(--tan); color: #120f0c; font-weight: 600; }
+.h-row { width: 100%; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.h-row span:nth-child(2) { color: #b3a88f; }
+.h-row.sel { background: var(--wine); } .h-row.sel span:nth-child(2) { color: inherit; }
+.h-row.dead { color: #8b8270; text-decoration: line-through; }
+.h-msg { margin: 18px 8px; min-height: 1.5em; color: #f2cf78; }
+.h-keys { margin-top: auto; display: flex; gap: 10px; }
+.h-keys button { border: 0; background: var(--tan); color: #120f0c; font: inherit; padding: 6px 14px 6px 6px; cursor: pointer; }
+.h-keys b { background: var(--ink); color: #ece2cd; padding: 2px 8px; margin-right: 10px; font-weight: 400; }
+.h-keys button:hover { background: #dfa83a; }
+@media (max-width: 720px) { .h-top { grid-template-columns: 1fr; } .h-head, .h-row { grid-template-columns: 5ch 8ch 5ch minmax(0, 1fr); } .h-head span:nth-child(4), .h-row span:nth-child(4) { display: none; } }
 
 .egg-stamp { position: fixed; z-index: 8; left: 50%; top: 40%; pointer-events: none; padding: .18em .4em .1em; border: .07em solid var(--wine); outline: .025em solid var(--wine); outline-offset: .07em; border-radius: .1em; background: rgba(236, 226, 205, .9); color: var(--wine); font: 800 clamp(40px, 8vw, 120px)/1 var(--display); font-stretch: 62.5%; text-transform: uppercase; white-space: nowrap; transform: translate(-50%, -50%) rotate(-9deg); opacity: .9; animation: egg-slam .28s cubic-bezier(.5, 0, .9, .6); transition: opacity .45s; }
 .egg-stamp.bye, .egg-note.bye { opacity: 0; }

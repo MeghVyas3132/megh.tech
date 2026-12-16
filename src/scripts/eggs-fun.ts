@@ -193,3 +193,96 @@ async function collapse(say: (t: string, cls?: string) => void) {
   falling = false;
 }
 
+/* ---------- htop ---------- */
+export function htop() {
+  document.querySelector('.egg-htop')?.remove();
+  const back = document.activeElement as HTMLElement | null;
+  const box = el('div', 'egg-htop');
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'htop, a joke process list');
+  box.tabIndex = -1;
+  box.dataset.lenisPrevent = '';
+  const meters = el('div', 'h-meters'), info = el('div', 'h-info'), head = el('div', 'h-head'), table = el('div', 'h-rows'), msg = el('p', 'h-msg', 'Arrow keys to move, k to kill, q to quit.'), keys = el('div', 'h-keys');
+  msg.setAttribute('role', 'status');
+  const procs = [
+    { u: 'megh', c: 38, m: 12.4, t: 'zyphron --canary 25%', die: 'Killed. The old version took over, nobody noticed.' },
+    { u: 'megh', c: 21, m: 8.1, t: 'reading other people\'s code', die: 'It restarted itself.' },
+    { u: 'visitor', c: 17, m: 4.2, t: 'looking for easter eggs', die: 'That one is you. I would rather you stayed.' },
+    { u: 'megh', c: 11, m: 30.7, t: 'chrome --tabs 87', die: 'Freed 30% of memory. Finally.' },
+    { u: 'root', c: 7, m: 6.3, t: 'prometheus --watch everything', die: 'Operation not permitted. Somebody has to watch.' },
+    { u: 'megh', c: 4, m: 1.9, t: 'coffee --refill', die: 'Are you sure? Too late.' },
+    { u: 'megh', c: 2, m: 0.8, t: 'opa fmt (behaving now)', die: 'Killed. It only wanted to tidy up.' },
+    { u: 'megh', c: 1, m: 0.4, t: 'trikal --wait-for-price', die: 'The rule says wait.' },
+    { u: 'nobody', c: 0, m: 0.1, t: 'sleep 8h', die: 'This was not really running anyway.' },
+  ].map((p, i) => ({ ...p, pid: [2502, 2005, 404, 8080, 1, 418, 9716, 267, 503][i], now: p.c, dead: false }));
+  let sel = 0, last = performance.now(), frames = 0, fps = 60, raf = 0;
+  const bars = ['1', '2', '3', '4'].map((n) => ({ n, v: 20 + Math.random() * 40 }));
+  const cells = (p: (typeof procs)[number]) => [String(p.pid), p.u, p.now.toFixed(1), p.m.toFixed(1), p.t];
+
+  ['PID', 'USER', 'CPU%', 'MEM%', 'Command'].forEach((h) => head.append(el('span', '', h)));
+  const rows = procs.map((p, i) => {
+    const r = el('button', 'h-row');
+    r.type = 'button'; r.tabIndex = -1;
+    cells(p).forEach((t) => r.append(el('span', '', t)));
+    r.addEventListener('click', () => { sel = i; paint(); box.focus(); });
+    table.append(r);
+    return r;
+  });
+  const bar = (label: string, v: number, right: string) => {
+    const d = el('div', 'h-bar'), full = Math.round((Math.min(100, v) / 100) * 28);
+    d.append(el('b', '', label), '[', el('i', 'a', '|'.repeat(Math.min(full, 16))), el('i', 'b', '|'.repeat(Math.max(0, full - 16))), el('i', 'c', '·'.repeat(28 - full)), el('span', '', right), ']');
+    return d;
+  };
+  function paint() {
+    const mem = (performance as any).memory as { usedJSHeapSize: number; jsHeapSizeLimit: number } | undefined;
+    const used = mem ? mem.usedJSHeapSize / 1048576 : 0;
+    meters.replaceChildren(...bars.map((b) => bar(b.n, b.v, `${b.v.toFixed(1)}%`.padStart(6))), bar('Mem', mem ? 8 + used / 3 : 24, mem ? `${used.toFixed(0)}M`.padStart(6) : '  fine'));
+    const line = (a: string, b: string) => { const p = el('p'); p.append(a + ' ', el('b', '', b)); return p; };
+    info.replaceChildren(
+      line('Things on this page:', String(document.querySelectorAll('*').length)),
+      line('Frames per second:', String(fps)),
+      line('You have been here:', clock()),
+      line('Servers on fire:', '0'));
+    rows.forEach((r, i) => {
+      r.classList.toggle('sel', i === sel);
+      r.classList.toggle('dead', procs[i].dead);
+      cells(procs[i]).forEach((t, j) => { if (r.children[j].textContent !== t) r.children[j].textContent = t; });
+    });
+  }
+  const beat = setInterval(() => {
+    bars.forEach((b) => { b.v = Math.min(96, Math.max(4, b.v + (Math.random() - 0.5) * 26)); });
+    procs.forEach((p) => { p.now = p.dead ? 0 : Math.max(0, p.c + (Math.random() - 0.5) * p.c * 0.4); });
+    paint();
+  }, 1000);
+  const count = (now: number) => { frames++; if (now - last > 1000) { fps = Math.round((frames * 1000) / (now - last)); frames = 0; last = now; } raf = requestAnimationFrame(count); };
+  raf = requestAnimationFrame(count);
+  const kill = () => {
+    const p = procs[sel];
+    msg.textContent = p.dead ? 'It is already gone. Let it go.' : `kill ${p.pid}: ${p.die}`;
+    if (!['visitor', 'root'].includes(p.u) && p.pid !== 2005) { p.dead = true; p.now = 0; }
+    paint();
+  };
+  const quit = () => { clearInterval(beat); cancelAnimationFrame(raf); document.removeEventListener('astro:before-swap', quit); removeEventListener('keydown', onKey, true); box.blur(); box.classList.add('bye'); setTimeout(() => box.remove(), 260); back?.focus?.({ preventScroll: true }); };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (['q', 'Q', 'Escape', 'F10'].includes(k)) quit();
+    else if (k === 'ArrowDown' || k === 'j') { sel = (sel + 1) % procs.length; paint(); }
+    else if (k === 'ArrowUp') { sel = (sel - 1 + procs.length) % procs.length; paint(); }
+    else if (k === 'k' || k === 'F9') kill();
+    else if (k !== 'Tab' && !(k === 'Enter' || k === ' ')) { e.stopPropagation(); return; }
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  };
+  ([['k', 'Kill', kill], ['q', 'Quit', quit]] as const).forEach(([a, b, f]) => { const x = el('button'); x.type = 'button'; x.append(el('b', '', a), b); x.addEventListener('click', () => f()); keys.append(x); });
+  const top = el('div', 'h-top');
+  top.append(meters, info);
+  box.append(top, head, table, msg, keys);
+  paint();
+  document.body.append(box);
+  addEventListener('keydown', onKey, true);
+  document.addEventListener('astro:before-swap', quit);
+  box.focus();
+}
+
