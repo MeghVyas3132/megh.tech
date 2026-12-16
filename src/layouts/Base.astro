@@ -40,6 +40,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <ClientRouter fallback="none" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="mast">
       <nav aria-label="Main">
@@ -56,4 +57,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 <style>
   .end { height: clamp(48px, 5vw, 80px); }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 5; background: var(--ink); color: var(--paper); padding: 8px 14px; }
+  .skip:focus-visible { top: 12px; }
 </style>
