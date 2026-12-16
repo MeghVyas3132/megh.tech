@@ -72,4 +72,20 @@ const toKafka = 'M240 290 V306 H390 V320';
     </circle>
   </g>
 
+  <g data-part="3">
+    <path class="ln" d="M240 290 V306 M100 306 H390 M100 306 V318 M390 306 V318" />
+    <rect class="box hl" x="30" y="320" width="140" height="46" />
+    <text class="cap" x="100" y="348" text-anchor="middle">History</text>
+    <path class="ln" d="M170 343 H186" marker-end="url(#ht-a)" />
+    <rect class="box hl" x="190" y="320" width="120" height="46" />
+    <text class="cap" x="250" y="348" text-anchor="middle">Charts</text>
+    <rect class="box hl" x="330" y="320" width="120" height="46" />
+    <text class="cap" x="390" y="348" text-anchor="middle">Other apps</text>
+    {[0, 1, 2].map((i) => (
+      <>
+        <circle r="3.5" fill="var(--c)"><animateMotion dur="3s" begin={`-${i}s`} repeatCount="indefinite" path={toProm} /></circle>
+        <circle r="3.5" fill="var(--c)"><animateMotion dur="3s" begin={`-${i + 0.5}s`} repeatCount="indefinite" path={toKafka} /></circle>
+      </>
+    ))}
+  </g>
 </svg>
