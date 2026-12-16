@@ -34,7 +34,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  <meta name="author" content="Megh Vyas" />
+  <meta name="keywords" content={[...new Set([...tags, ...keywords])].join(', ')} />
+  <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
   <meta name="theme-color" content="#ece2cd" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
