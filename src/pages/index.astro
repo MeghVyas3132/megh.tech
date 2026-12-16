@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import Plate from '../components/Plate.astro';
+import { PERSON, SITE } from '../data/seo';
+import { timeline, projects, cards } from '../data/site';
+
+const order = Object.keys(cards);
+const posts = (await getCollection('writing')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+const [zyphron, ...others] = projects;
+---
+<Base footer type="profile" schema={[{ '@type': 'ProfilePage', '@id': `${SITE}/#page`, url: `${SITE}/`, name: 'Megh Vyas', mainEntity: { '@id': PERSON }, isPartOf: { '@id': `${SITE}/#site` } }]}>
+  <section class="block nameplate" aria-label="Megh Vyas">
+    <h1 class="dsp">Megh Vyas</h1>
+  </section>
+
+  <!-- Intro: who, face, history -->
+  <section class="intro">
+    <div class="who-i">
+      <p class="dsp title">Cloud &amp; platform engineer</p>
+      <p class="lede">I help software get online and stay online. I build the servers and tools behind apps, and fix things before users notice.</p>
+      <p class="soft place">Cloud, reliability and web3. Based in Bengaluru, India.</p>
+    </div>
+    <div class="face">
+      <img src="/art/me-cover.webp" srcset="/art/me-cover-480.webp 480w, /art/me-cover.webp 686w" sizes="(max-width: 660px) 290px, (max-width: 1160px) 36vw, 410px" alt="Painted portrait of Megh Vyas in glasses, facing the camera" width="686" height="1014" fetchpriority="high" />
+    </div>
+    <div class="hist" data-reveal>
+      {timeline.map((g) => (
+        <div class="tl">
+          <h2 class="it tl-h">{g.head}</h2>
+          {g.items.map((i) => (
+            <p class="tl-row"><b>{i.role}</b><span class="soft">{i.note}</span></p>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  section:not(.nameplate, .intro) { margin-top: var(--gap); }
+  .intro + section { margin-top: clamp(36px, 3.6vw, 56px); }
+
+  .nameplate { margin-top: 20px; padding: .6vw 0; }
+  .nameplate h1 { font-size: 17cqi; }
+
+  /* Intro */
+  /* Like a magazine cover: the portrait stands on the rule and its hair overlaps the nameplate. */
+  .intro { --up: clamp(28px, 3vw, 44px); position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 26vw, 410px) minmax(0, 1fr); column-gap: clamp(28px, 3.4vw, 52px); margin-top: var(--up); align-items: end; border-bottom: var(--rule); }
+  .who-i, .hist { align-self: start; padding-bottom: 24px; }
+  .title { font-size: clamp(40px, 4.4vw, 62px); }
+  .who-i .lede { margin-top: 18px; }
+  .place { margin: 14px 0 0; }
+  .face { margin-top: calc(-1 * (var(--up) + 5.2vw)); }
+  .face img { width: 100%; }
+  .way-pic img { object-position: 50% 22%; }
+  .tl + .tl { margin-top: 26px; }
+  .tl-h { margin: 0; font-size: 18px; font-weight: 420; padding-bottom: 8px; border-bottom: var(--rule); }
+  .tl-row { margin: 12px 0 0; line-height: 1.35; }
+  .tl-row b, .zy-steps b, .who b { font-weight: 600; }
+  .tl-row span { display: block; font-size: 17px; }
+
+</style>
