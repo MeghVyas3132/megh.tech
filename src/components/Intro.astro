@@ -1,0 +1,32 @@
+---
+// Preloader. Hidden unless the head script adds .pre to <html>.
+const name = [...'megh vyas'];
+const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+---
+<div id="intro" aria-hidden="true">
+  <p class="in-word">{name.map((c) => <span data-ch={c}>{c === ' ' ? ' ' : c}</span>)}</p>
+  <div class="kb">
+    {rows.map((r) => <div class="kr">{[...r].map((k) => <span class="k" data-key={k}>{k}</span>)}</div>)}
+    <div class="kr"><span class="k sp" data-key=" "></span></div>
+  </div>
+</div>
+<style is:global>
+  #intro { display: none; }
+  .pre { overflow: hidden; }
+  /* If the script never runs, the preloader removes itself. */
+  .pre #intro { display: flex; position: fixed; inset: 0; z-index: 10; background: var(--ink); color: var(--paper); flex-direction: column; align-items: center; justify-content: center; gap: clamp(36px, 7vh, 72px); animation: intro-bail 0s 8s forwards; }
+  @keyframes intro-bail { to { visibility: hidden; } }
+  #intro .in-word { margin: 0; display: flex; font-family: var(--display); font-stretch: 62.5%; font-weight: 800; text-transform: uppercase; font-size: clamp(52px, 11vw, 150px); line-height: 1; height: 1em; }
+  #intro .in-word span { display: none; }
+  #intro .in-word span.on { display: block; }
+  #intro .in-word::after { content: ""; width: 3px; height: .78em; margin: .1em 0 0 .08em; background: var(--sun); animation: caret .9s steps(1) infinite; }
+  #intro .in-word.done::after { visibility: hidden; }
+  @keyframes caret { 50% { opacity: 0; } }
+  #intro .kb { display: grid; gap: 7px; }
+  #intro .kr { display: flex; justify-content: center; gap: 7px; }
+  #intro .k { width: clamp(26px, 3.1vw, 42px); aspect-ratio: 1; display: grid; place-items: center; border: 1px solid rgba(236, 226, 205, .34); border-bottom-width: 4px; border-radius: 6px; color: rgba(236, 226, 205, .62); font: 400 clamp(13px, 1.2vw, 17px)/1 var(--text); text-transform: uppercase; transition: transform .12s, background-color .35s, color .35s; }
+  #intro .k.sp { width: clamp(150px, 19vw, 260px); aspect-ratio: auto; height: clamp(26px, 3.1vw, 42px); }
+  #intro .k.down { transform: translateY(3px); border-bottom-width: 1px; background: var(--paper); color: var(--ink); transition-duration: .05s; }
+  #intro .in-word, #intro .kb { transition: opacity .24s ease; }
+  #intro.out .in-word, #intro.out .kb { opacity: 0; }
+</style>

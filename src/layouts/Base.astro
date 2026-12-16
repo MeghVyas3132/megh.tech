@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '../styles/global.css';
 import displayLatin from '@fontsource-variable/noto-serif-display/files/noto-serif-display-latin-wdth-normal.woff2?url';
 import Cloud from '../components/Cloud.astro';
+import Intro from '../components/Intro.astro';
 import Footer from '../components/Footer.astro';
 
 import { SITE, keywords, person, summary, website } from '../data/seo';
@@ -39,12 +40,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
   <script is:inline>
     document.documentElement.classList.add('js');
+    // First page of a visit only: show the typing preloader.
+    try { if (!sessionStorage.getItem('intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('pre'); } catch {}
   </script>
   <ClientRouter fallback="none" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <canvas id="rift" aria-hidden="true" transition:persist></canvas>
+  <Intro />
   <div class="wrap">
     <header class="mast">
       <span class="def"><b>Megh</b> <i>(n.)</i> cloud. Also an engineer.</span>
@@ -60,6 +64,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </div>
   {footer ? <Footer /> : <div class="end"></div>}
   <script src="../scripts/rift.ts"></script>
+  <script src="../scripts/intro.ts"></script>
   <script src="../scripts/footer.ts"></script>
   <script src="../scripts/crossword.ts"></script>
   <script src="../scripts/toc.ts"></script>
