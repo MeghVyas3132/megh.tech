@@ -2,3 +2,5 @@
 
 
 
+.egg-note { position: fixed; z-index: 6; left: 50%; bottom: 34px; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(100vw - 32px); background: var(--ink); color: #ece2cd; border-radius: 8px; padding: 10px 18px; font: italic 420 19px/1.35 var(--text); transition: opacity .5s; animation: egg-fade .5s; }
+@keyframes egg-fade { from { opacity: 0; } }

@@ -72,3 +72,30 @@ function ripple() {
   });
 }
 
+/* ---------- gold confetti ---------- */
+function confetti() {
+  if (reduced()) return;
+  const bits = Array.from({ length: 170 }, () => {
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.5, v = 520 + Math.random() * 760;
+    return { x: innerWidth / 2, y: innerHeight, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: [6, 9, 12][Math.floor(Math.random() * 3)], c: [GOLD, GOLD, LIGHT, WINE, TAN][Math.floor(Math.random() * 5)] };
+  });
+  draw((c, t, dt, _w, h) => {
+    for (const b of bits) {
+      b.vy += 900 * dt; b.vx *= 1 - 0.6 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      c.fillStyle = b.c;
+      c.fillRect(Math.round(b.x / 3) * 3, Math.round(b.y / 3) * 3, b.s, b.s);
+    }
+    return t < 4 && bits.some((b) => b.y < h + 20);
+  });
+}
+
+/* ---------- a short line at the bottom of the screen ---------- */
+function note(text: string) {
+  document.querySelector('.egg-note')?.remove();
+  const n = el('p', 'egg-note', text);
+  n.setAttribute('role', 'status');
+  document.body.append(n);
+  setTimeout(() => n.classList.add('bye'), 4200);
+  setTimeout(() => n.remove(), 4800);
+}
+
