@@ -45,5 +45,31 @@ const toKafka = 'M240 290 V306 H390 V320';
     </circle>
   </g>
 
+  <g data-part="2">
+    <path class="ln" d="M450 75 H468" marker-end="url(#ht-a)" />
+    {[
+      { y: 50, a: '.866', b: '.95' },
+      { y: 135, a: '.89', b: '.96' },
+      { y: 220, a: '.91', b: '.98' },
+    ].map((b) => (
+      <>
+        <rect class="box hl" x="470" y={b.y} width="110" height="50" />
+        <rect x="470" y={b.y} width="110" height="50" fill="var(--c)" opacity="0">
+          <animate attributeName="opacity" calcMode="discrete" keyTimes={`0;${b.a};${b.b}`} values="0;.85;0" dur="12s" repeatCount="indefinite" />
+        </rect>
+      </>
+    ))}
+    <text class="cap" x="525" y="72" text-anchor="middle">Alert</text>
+    <text class="sm" x="525" y="89" text-anchor="middle">too slow</text>
+    <path class="ln" d="M525 100 V132" marker-end="url(#ht-a)" />
+    <text class="cap" x="525" y="157" text-anchor="middle">Already sent?</text>
+    <text class="sm" x="525" y="175" text-anchor="middle">if not, send it</text>
+    <path class="ln" d="M525 185 V217" marker-end="url(#ht-a)" />
+    <text class="cap" x="525" y="250" text-anchor="middle">Slack</text>
+    <circle r="5" fill="#1d1c1a" opacity="0">
+      <animateMotion dur="12s" repeatCount="indefinite" path="M450 75 H525 V245" keyPoints="0;0;1;1" keyTimes="0;.868;.93;1" calcMode="linear" />
+      <animate attributeName="opacity" calcMode="discrete" keyTimes="0;.868;.93" values="0;1;0" dur="12s" repeatCount="indefinite" />
+    </circle>
+  </g>
 
 </svg>
