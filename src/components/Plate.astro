@@ -1,0 +1,47 @@
+---
+// An animated ink plate: the project's real mechanism, drawn like a newspaper infographic.
+// Ink on paper plus one colour. Parts light up per step (data-step), driven by scripts/plates.ts.
+import Zyphron from './plates/Zyphron.astro';
+import HealthTrack from './plates/HealthTrack.astro';
+import Floor from './plates/Floor.astro';
+import Trikal from './plates/Trikal.astro';
+import type { Project } from '../data/site';
+
+interface Props { p: Project; auto?: boolean; id?: string; class?: string }
+const { p, auto = false, id, class: cls } = Astro.props;
+const Body = { zyphron: Zyphron, healthtrack: HealthTrack, floor: Floor, trikal: Trikal }[p.slug];
+---
+<figure class:list={['plate', cls]} id={id} style={`--c:${p.color}`} data-plate data-auto={auto ? '' : undefined} role="img" aria-label={p.alt}>
+  {Body && <Body />}
+</figure>
+
+<style is:global>
+  .plate {
+    margin: 0;
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border: 1.5px solid var(--ink);
+    background:
+      radial-gradient(circle, rgba(29, 28, 26, .16) .9px, transparent 1.2px) 0 0 / 20px 20px,
+      rgba(255, 251, 242, .38);
+    color: var(--ink);
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  .plate svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .plate .ln { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .plate .lt { fill: none; stroke: var(--ink); stroke-width: 1; opacity: .3; }
+  .plate .dash { stroke-dasharray: 4 5; }
+  .plate .box { fill: #f6efe1; stroke: var(--ink); stroke-width: 1.5; }
+  .plate .c { stroke: var(--c); }
+  .plate .cf { fill: var(--c); }
+  .plate .ink { fill: var(--ink); }
+  .plate text { fill: var(--ink); }
+  .plate .lbl { font: italic 450 15px/1 var(--text); }
+  .plate .sm { font: italic 450 13.5px/1 var(--text); }
+  .plate .cap { font-family: var(--text); font-weight: 600; font-size: 16px; }
+  .plate .big { font-family: var(--display); font-stretch: 62.5%; font-weight: 850; text-transform: uppercase; }
+  .plate text.c, .plate .cf { fill: var(--c); stroke: none; }
+  .plate .hl { transition: stroke .6s var(--ease), fill .6s var(--ease); }
+
+</style>
