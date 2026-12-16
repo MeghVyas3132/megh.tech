@@ -394,6 +394,12 @@ async function exec(cmd: string, arg: string, line: string) {
       return;
     case 'rm': say('rm: permission denied. People usually add sudo at this point.', 'bad'); return;
     case 'make': say(arg === 'me a sandwich' ? 'What? Make it yourself.' : 'make: nothing to be done.'); return;
+    case 'ls': say('zyphron  healthtrack  floor  trikal  writing  about'); say('Use open and a name.', 'dim'); return;
+    case 'open': case 'cd': {
+      const to = PAGES[arg.replace(/\.eth$|\/$/g, '')] ?? (arg ? '' : '/');
+      if (!to) { say(`${cmd}: ${arg}: nothing here by that name. Try ls.`, 'bad'); return; }
+      say('Opening ...', 'dim'); await wait(350); go(to); return;
+    }
     default: say(`${line.split(' ')[0]}: command not found. Try help.`, 'bad');
   }
 }
