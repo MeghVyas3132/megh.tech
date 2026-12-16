@@ -383,6 +383,17 @@ async function exec(cmd: string, arg: string, line: string) {
       if (times.length) say('Those are real numbers, by the way.', 'dim');
       return;
     }
+    case 'sudo':
+      if (!arg) { denied(); say('visitor is not in the sudoers file. This incident will be reported.', 'bad'); say('Maybe ask for something specific? sudo hire megh, for example.', 'dim'); return; }
+      if (/^(hire|get|call|email)( megh)?$/.test(arg)) { confetti(); say('Permission granted. Best decision of the day.', 'good'); say('Taking you to the contact form ...', 'dim'); await wait(reduced() ? 900 : 2300); go('/#contact'); return; }
+      if (/^rm\b/.test(arg)) { await collapse(say); return; }
+      if (/^make me a sandwich$/.test(arg)) { say('Okay.'); return; }
+      if (/^htop$/.test(arg)) { htop(); return; }
+      if (/^(reboot|shutdown)/.test(arg)) { say('And lose all this uptime? No.'); return; }
+      denied(); say(`sudo: ${arg}: not for visitors. This incident will be reported.`, 'bad');
+      return;
+    case 'rm': say('rm: permission denied. People usually add sudo at this point.', 'bad'); return;
+    case 'make': say(arg === 'me a sandwich' ? 'What? Make it yourself.' : 'make: nothing to be done.'); return;
     default: say(`${line.split(' ')[0]}: command not found. Try help.`, 'bad');
   }
 }
