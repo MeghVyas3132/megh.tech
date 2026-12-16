@@ -1,0 +1,61 @@
+/* megh.tech: a printed page. Paper, ink, one vermilion accent. Colour comes only from the art. */
+:root {
+  --paper: #ece2cd;
+  --paper-2: #e6dcc6;
+  --tint: #d8c9a6; /* manila: a printed tint, darker than the paper */
+  --wine: #702f3b; /* crossword and keyboard */
+  --tan: #987c59; /* their accent: highlighted word, pressed and wide keys */
+  --on-wine: #f0e6d2;
+  --on-tan: #120f0c;
+  --card: #eae0cc;
+  --card-on: #e3d8c2;
+  --ink: #1d1c1a;
+  --ink-soft: #5a5146;
+  --accent: #a8391f;
+  --sun: #e2602c; /* the stamp's orange, used for the typing caret */
+  --gap: clamp(52px, 5.2vw, 80px); /* one space between sections, everywhere */
+  --rule: 1px solid var(--ink);
+  --pad: clamp(16px, 2.2vw, 32px);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --display: 'Noto Serif Display Variable', 'Noto Serif Display', Georgia, serif;
+  --text: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  /* Real paper: one tile with the fibre, colour and grain already in it, so scrolling stays cheap. */
+  background: var(--paper) url(/paper.webp) 0 0 / 640px 640px repeat;
+  color: var(--ink);
+  font-family: var(--text);
+  font-weight: 420;
+  font-size: 19px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, .cq, .lede { text-wrap: balance; }
+p { text-wrap: pretty; }
+[id] { scroll-margin-top: 24px; }
+img { display: block; max-width: 100%; height: auto; }
+::selection { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { max-width: 1520px; margin: 0 auto; padding: 0 var(--pad); }
+
+/* Type */
+/* The condensed capitals are for headlines only. Everything you read is set in Newsreader. */
+.soft { color: var(--ink-soft); }
+.it { font-style: italic; }
+.ruled { border-bottom: var(--rule); padding-bottom: .06em; }
+
+
+
+
+
+
