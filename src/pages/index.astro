@@ -43,6 +43,31 @@ const [zyphron, ...others] = projects;
     <Crossword />
   </section>
 
+  <!-- Lead project: Zyphron -->
+  <section class="zy">
+    <h2 class="dsp h2" data-reveal>Lead project</h2>
+    <p class="lede zy-in" data-reveal>If you only look at one thing here, make it this one.</p>
+    <div class="zy-top" data-reveal>
+      <div>
+        <h3 class="dsp zy-h">Zyphron</h3>
+        <p class="cq zy-say">Push your code and it is live. Your own cloud, on your own server.</p>
+      </div>
+      <div class="zy-mid">
+        <p class="zy-body">{zyphron.intro}</p>
+        <a class="go" href="/work/zyphron/">Read how Zyphron works</a>
+      </div>
+      <img class="stamp" src="/art/stamp.webp" alt="Postage stamp with an orange sun, signed by Megh Vyas" width="520" height="638" loading="lazy" decoding="async" />
+    </div>
+    <div class="zy-grid" data-reveal>
+      <a href="/work/zyphron/" aria-label="Read how Zyphron works"><Plate p={zyphron} /></a>
+      <ol class="zy-steps">
+        {zyphron.how.map((h) => (
+          <li><b>{h.k}</b><span>{h.t}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
 </Base>
 
 <style>
@@ -67,5 +92,18 @@ const [zyphron, ...others] = projects;
   .tl-row { margin: 12px 0 0; line-height: 1.35; }
   .tl-row b, .zy-steps b, .who b { font-weight: 600; }
   .tl-row span { display: block; font-size: 17px; }
+
+  /* Zyphron */
+  .zy-in { margin-top: 18px; }
+  .zy-top { margin-top: clamp(14px, 1.6vw, 24px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) clamp(160px, 15.5vw, 216px); gap: clamp(28px, 3.4vw, 52px); align-items: center; }
+  .zy-h { font-size: clamp(64px, 8.4vw, 122px); }
+  .zy-say { font-size: clamp(25px, 2.3vw, 34px); margin-top: 12px; max-width: 30ch; }
+  .zy-body { margin: 0 0 12px; }
+  .stamp { width: 100%; transform: rotate(3deg); filter: drop-shadow(0 3px 8px rgba(60, 44, 20, .2)); transition: transform .9s var(--ease); }
+  .stamp:hover { transform: rotate(0) scale(1.03); }
+  .zy-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 52px); margin-top: clamp(24px, 2.6vw, 38px); align-items: center; }
+  .zy-steps { list-style: none; margin: 0; padding: 0; }
+  .zy-steps li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 16px 0; line-height: 1.42; }
+  .zy-steps li + li { border-top: var(--rule); }
 
 </style>
