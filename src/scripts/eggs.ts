@@ -38,3 +38,26 @@ document.addEventListener('click', (e) => {
   });
 });
 
+// Hello to whoever opens the dev console.
+const gold = 'color:#b5832a;font:700 13px/1.15 ui-monospace,Menlo,monospace';
+const text = 'color:inherit;font:15px/1.6 Georgia,serif';
+const code = 'color:#a5506a;font:700 14px/1.6 ui-monospace,Menlo,monospace';
+console.log(`%c
+          ▄▄████▄▄
+   ▄▄▄▄  ██████████
+ ▄██████████████████▄▄▄
+ ███████████████████████
+ ███████████████████████
+  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+     ╷   ╷  ╷   ╷  ╷
+%cMegh (n.) cloud. Also an engineer.
+%cYou opened the console, so we will get along.
+
+%cping   %cis the server alive?
+%chtop   %cwhat is running in here
+%csudo   %cgo on, try it
+
+%cType one right here, no brackets needed. Or press %c\`%c on the page for a real prompt.
+There is also an old cheat code with arrows. It brings the weather.`,
+  gold, text + ';font-weight:700', text, code, text, code, text, code, text, text, code, text);
+
