@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entries from '../../components/Entries.astro';
+import { getCollection } from 'astro:content';
+import { crumbs } from '../../data/seo';
+import { cards } from '../../data/site';
+const ids = Object.keys(cards);
+const posts = (await getCollection('writing')).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const mins = (t = '') => Math.max(1, Math.round(t.split(/\s+/).length / 220));
+---
+<Base title="Writing by Megh Vyas | Open-source bug stories" schema={[crumbs(['Writing', '/writing/'])]} description="Short stories about bugs fixed in OpenTelemetry, Grafana and Open Policy Agent.">
+  <Entries title="Writing" line="Short stories about bugs I found and fixed in open-source tools." items={posts.map((p) => {
+    const c = cards[p.id];
+    return { href: `/writing/${p.id}/`, label: c.name, meta: [c.pr, `${fmt.format(new Date(c.merged))}, ${mins(p.body)} min read`], title: p.data.title, body: p.data.description };
+  })} />
+</Base>
