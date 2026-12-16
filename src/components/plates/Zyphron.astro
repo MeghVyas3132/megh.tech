@@ -70,4 +70,17 @@ const pct = ['5%', '25%', '50%', '100%'];
     <text class="sm" x="388" y="343" text-anchor="middle">goes live</text>
   </g>
 
+  <g data-part="3">
+    <rect class="box hl" x="430" y="95" width="130" height="56" />
+    <text class="cap" x="495" y="119" text-anchor="middle">Old</text>
+    <text class="sm" x="495" y="139" text-anchor="middle">v1
+      <animate attributeName="opacity" calcMode="discrete" keyTimes="0;.92" values="1;0" dur="12s" repeatCount="indefinite" />
+    </text>
+    <text class="sm c" x="495" y="139" text-anchor="middle" opacity="0">v2, for everyone
+      <animate attributeName="opacity" calcMode="discrete" keyTimes="0;.92" values="0;1" dur="12s" repeatCount="indefinite" />
+    </text>
+    <path d="M566 270 C592 240 592 155 566 128" fill="none" stroke="var(--c)" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#zy-a)" opacity="0">
+      <animate attributeName="opacity" calcMode="discrete" keyTimes="0;.9" values="0;1" dur="12s" repeatCount="indefinite" />
+    </path>
+  </g>
 </svg>
