@@ -83,6 +83,17 @@ const [zyphron, ...others] = projects;
     </div>
   </section>
 
+  <!-- How I work -->
+  <section class="way" data-reveal>
+    <div class="art way-pic">
+      <img src="/art/me-side.webp" srcset="/art/me-side-480.webp 480w, /art/me-side.webp 756w" sizes="236px" alt="Painted side profile of Megh Vyas with a gold pixel cloud over his glasses" width="756" height="1024" loading="lazy" decoding="async" />
+    </div>
+    <div>
+      <p class="cq way-say">I start by asking how it could break.</p>
+      <p class="way-b">Then I build it so that when something goes wrong, you can see it, and most of the time it fixes itself. At the end I remove whatever is not needed.</p>
+    </div>
+  </section>
+
 </Base>
 
 <style>
@@ -126,5 +137,11 @@ const [zyphron, ...others] = projects;
   .also-c { display: block; }
   .also-c h3 { margin: 16px 0 0; font-size: 26px; font-weight: 550; line-height: 1.2; }
   .also-c p { margin: 6px 0 10px; }
+
+  /* How I work */
+  .way { display: grid; grid-template-columns: clamp(170px, 17vw, 236px) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 52px); align-items: center; border-block: var(--rule); padding-block: clamp(24px, 2.6vw, 38px); }
+  .way-pic { aspect-ratio: 4 / 5; }
+  .way-say { font-size: clamp(30px, 3.5vw, 50px); max-width: 24ch; }
+  .way-b { margin: 16px 0 0; max-width: 60ch; }
 
 </style>
