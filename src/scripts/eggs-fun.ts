@@ -405,6 +405,12 @@ async function exec(cmd: string, arg: string, line: string) {
     case 'monsoon': case 'weather': say('Look up.'); monsoon(); return;
     case 'clear': term?.out.replaceChildren(); return;
     case 'exit': case 'quit': case 'logout': say('Bye.'); await wait(300); term?.close(); return;
+    case 'vim': case 'vi': case 'nano': case 'emacs': say('You are in vim now. Just kidding, you can leave.'); return;
+    case ':q': case ':q!': case ':wq': say('You were never in vim. But well done.'); return;
+    case 'git': say(arg === 'blame' ? 'It was the formatter. I fixed it.' : 'Everything is committed. I hope.'); return;
+    case 'kubectl': say('No resources found. Zyphron does not need them.'); return;
+    case 'coffee': say("418: I'm a teapot.", 'bad'); return;
+    case 'hi': case 'hello': case 'hey': say('Hello! You can also type to me on the big keyboard at the bottom of the home page.'); return;
     default: say(`${line.split(' ')[0]}: command not found. Try help.`, 'bad');
   }
 }
