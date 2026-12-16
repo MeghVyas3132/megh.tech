@@ -152,6 +152,14 @@ export const projects: Project[] = [
 
 export const zyphron = projects[0];
 
+export const merged = [
+  { n: 'Open Policy Agent', t: 'Tidying code no longer breaks special characters', href: 'https://github.com/open-policy-agent/opa/pull/9716' },
+  { n: 'Open Policy Agent', t: 'Tidying code no longer changes the maths', href: 'https://github.com/open-policy-agent/opa/pull/9752' },
+  { n: 'Grafana Alloy', t: 'Tidying code no longer edits your text', href: 'https://github.com/grafana/alloy/pull/7947' },
+  { n: 'Grafana Tempo', t: 'Correct searches are no longer rejected', href: 'https://github.com/grafana/tempo/pull/8610' },
+  { n: 'OpenTelemetry', t: 'Data no longer goes missing without a warning', href: 'https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/53969' },
+  { n: 'OpenTelemetry', t: 'Test data is sent on time, not minutes late', href: 'https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/54021' },
+];
 
 export const experience = [
   { title: 'Open to new roles!', when: 'Graduating 2027', body: 'Looking for cloud, platform and SRE roles.', tags: [] as string[], cta: true },
