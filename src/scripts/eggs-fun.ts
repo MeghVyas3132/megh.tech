@@ -148,3 +148,14 @@ function note(text: string) {
   setTimeout(() => n.remove(), 4800);
 }
 
+/* ---------- sudo: denied, stamped in ink ---------- */
+function denied() {
+  document.querySelector('.egg-stamp')?.remove();
+  const s = el('div', 'egg-stamp', 'Not in sudoers');
+  s.setAttribute('aria-hidden', 'true');
+  document.body.append(s);
+  if (!reduced()) document.querySelector('.wrap')?.animate([0, -7, 6, -4, 3, 0].map((x) => ({ transform: `translate(${x}px, ${-x / 2}px)` })), { duration: 380, delay: 150 });
+  setTimeout(() => s.classList.add('bye'), 1900);
+  setTimeout(() => s.remove(), 2400);
+}
+
