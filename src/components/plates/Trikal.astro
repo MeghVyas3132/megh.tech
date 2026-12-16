@@ -37,5 +37,17 @@ const log = [
     </path>
   </g>
 
+  <g data-part="1">
+    {['Rule', 'v1', 'v2'].map((n, i) => (
+      <>
+        <rect class="box hl" x={30 + i * 110} y="248" width="96" height="36" />
+        <text class="cap" x={66 + i * 110} y="272" text-anchor="middle">{n}</text>
+      </>
+    ))}
+    <circle cx="108" cy="266" r="9" fill="var(--c)">
+      <animate attributeName="r" keyTimes="0;.5;.53;.56;1" values="9;9;12;9;9" dur="12s" repeatCount="indefinite" />
+    </circle>
+    <text class="sm" x="362" y="271">the rule is in charge</text>
+  </g>
 
 </svg>
