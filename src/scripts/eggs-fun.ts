@@ -286,3 +286,78 @@ export function htop() {
   box.focus();
 }
 
+/* ---------- the terminal ---------- */
+const PAGES: Record<string, string> = { zyphron: '/work/zyphron/', healthtrack: '/work/healthtrack/', floor: '/work/floor/', trikal: '/work/trikal/', work: '/work/', writing: '/writing/', about: '/about/', home: '/' };
+const NAMES = ['help', 'ping', 'htop', 'sudo', 'ls', 'open', 'whoami', 'uptime', 'monsoon', 'clear', 'exit'];
+const past: string[] = [];
+let term: { box: HTMLElement; out: HTMLElement; input: HTMLInputElement; close: () => void } | null = null;
+let queue: Promise<void> = Promise.resolve(); // commands wait their turn, none are dropped
+
+export function openTerminal() {
+  if (term) { term.input.focus(); return term; }
+  const back = document.activeElement as HTMLElement | null;
+  const box = el('div', 'egg-term'), bar = el('div', 't-bar'), out = el('div', 't-out'), form = el('form', 't-in'), label = el('label', '', 'visitor@megh:~$'), input = el('input'), x = el('button', '', 'close');
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'Terminal');
+  out.setAttribute('role', 'log');
+  out.dataset.lenisPrevent = '';
+  x.type = 'button';
+  input.id = 'egg-cmd'; label.htmlFor = 'egg-cmd';
+  Object.assign(input, { type: 'text', autocomplete: 'off', spellcheck: false, autocapitalize: 'off', maxLength: 120 });
+  bar.append(el('span', '', 'megh, a small terminal'), x);
+  form.append(label, input);
+  box.append(bar, out, form);
+  let at = past.length;
+  const close = () => { input.blur(); input.disabled = true; box.classList.add('bye'); setTimeout(() => box.remove(), 260); term = null; document.removeEventListener('astro:before-swap', close); back?.focus?.({ preventScroll: true }); };
+  x.addEventListener('click', close);
+  form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; at = past.length + 1; command(v); });
+  box.addEventListener('click', () => { if (!getSelection()?.toString()) input.focus(); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      at = Math.min(past.length, Math.max(0, Math.min(at, past.length) + (e.key === 'ArrowUp' ? -1 : 1)));
+      input.value = past[at] ?? '';
+    } else if (e.key === 'Tab' && input.value) {
+      const [a, b] = input.value.split(' ');
+      const hit = b === undefined ? NAMES.find((n) => n.startsWith(a)) : a === 'open' ? Object.keys(PAGES).find((n) => n.startsWith(b)) : undefined;
+      if (hit) { e.preventDefault(); input.value = b === undefined ? hit + ' ' : `${a} ${hit}`; }
+    } else if (e.key.toLowerCase() === 'l' && e.ctrlKey) { e.preventDefault(); out.replaceChildren(); }
+  });
+  document.body.append(box);
+  document.addEventListener('astro:before-swap', close);
+  term = { box, out, input, close };
+  input.focus({ preventScroll: true });
+  say('Type help to see what works. Not everything is listed.', 'dim');
+  return term;
+}
+function say(text: string, cls = '') {
+  if (!term) return;
+  term.out.append(el('p', cls, text));
+  term.out.scrollTop = term.out.scrollHeight;
+}
+
+export async function command(raw: string) {
+  const line = raw.trim().replace(/\s+/g, ' ');
+  const [cmd = '', ...rest] = line.toLowerCase().split(' '), arg = rest.join(' ');
+  if (cmd === 'htop' || cmd === 'top') { if (term) { say('visitor@megh:~$ ' + line, 'cmd'); past.push(line); } htop(); return; }
+  openTerminal();
+  say('visitor@megh:~$ ' + line, 'cmd');
+  if (!line) return;
+  past.push(line);
+  const mine = term;
+  queue = queue.then(() => (term === mine ? exec(cmd, arg, line) : undefined)).catch(() => {});
+  await queue;
+}
+
+async function exec(cmd: string, arg: string, line: string) {
+  switch (cmd) {
+    default: say(`${line.split(' ')[0]}: command not found. Try help.`, 'bad');
+  }
+}
+function go(to: string) {
+  const [path, hash] = to.split('#');
+  term?.close();
+  if (hash && location.pathname === path) document.getElementById(hash)?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+  else navigate(to);
+}
