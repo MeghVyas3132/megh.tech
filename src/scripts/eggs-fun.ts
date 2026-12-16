@@ -400,6 +400,11 @@ async function exec(cmd: string, arg: string, line: string) {
       if (!to) { say(`${cmd}: ${arg}: nothing here by that name. Try ls.`, 'bad'); return; }
       say('Opening ...', 'dim'); await wait(350); go(to); return;
     }
+    case 'whoami': say('visitor. But you found a terminal on a portfolio, so probably an engineer.'); return;
+    case 'uptime': say(`You have been here ${clock()}. Load average: one coffee.`); return;
+    case 'monsoon': case 'weather': say('Look up.'); monsoon(); return;
+    case 'clear': term?.out.replaceChildren(); return;
+    case 'exit': case 'quit': case 'logout': say('Bye.'); await wait(300); term?.close(); return;
     default: say(`${line.split(' ')[0]}: command not found. Try help.`, 'bad');
   }
 }
