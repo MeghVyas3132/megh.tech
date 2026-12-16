@@ -61,3 +61,8 @@ console.log(`%c
 There is also an old cheat code with arrows. It brings the weather.`,
   gold, text + ';font-weight:700', text, code, text, code, text, code, text, text, code, text);
 
+const REPLY: Record<string, string> = { ping: 'Look at the page.', htop: 'Opened on the page. Press q to quit.', sudo: 'Nice try. Look at the page.' };
+for (const w of WORDS) {
+  if (w in window) continue;
+  Object.defineProperty(window, w, { configurable: true, enumerable: false, get() { runCommand(w); return REPLY[w]; } });
+}
