@@ -7,6 +7,19 @@ export const socials = [
   { label: 'Instagram', href: 'https://instagram.com/megh.3132' },
 ];
 
+export const timeline = [
+  {
+    head: 'Work experience',
+    items: [
+      { role: 'SDE-L1, Aigenthix', note: 'Backend and DevOps, 2025 to 2026' },
+      { role: 'Salesforce intern, Codiot', note: 'Developer and Admin, 2025' },
+    ],
+  },
+  {
+    head: 'Studies',
+    items: [{ role: 'B.Tech AI, Vijaybhoomi', note: 'Artificial Intelligence, 2023 to 2027' }],
+  },
+];
 
 
 export type Step = { k: string; t: string };
