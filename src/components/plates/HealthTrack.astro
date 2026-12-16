@@ -1,0 +1,40 @@
+---
+// HealthTrack: a pen records latency on a moving strip. The spike that crosses the SLO raises one alert.
+// The trace and the pen are computed from the same function, so they stay in step on one 12 s timeline.
+const TAU = Math.PI * 2;
+const bump = (x: number, c: number, h: number, w: number) => {
+  let d = Math.abs(x - c) % 600; d = Math.min(d, 600 - d);
+  return h * Math.exp(-(d * d) / (2 * w * w));
+};
+const f = (x: number) => {
+  const base = 236 + 5 * Math.sin((TAU * 37 * x) / 600) + 4 * Math.sin((TAU * 19 * x) / 600 + 1) + 3 * Math.sin((TAU * 71 * x) / 600);
+  return +(base - bump(x, 110, 52, 6) - bump(x, 320, 142, 7) - bump(x, 480, 38, 6)).toFixed(1);
+};
+let d = '';
+for (let x = 0; x <= 1200; x += 3) d += `${x ? 'L' : 'M'}${30 + x} ${f(x % 600)}`;
+const pen = Array.from({ length: 241 }, (_, i) => f((400 + 50 * (i * 0.05)) % 600)).join(';');
+const toProm = 'M240 290 V306 H100 V320';
+const toKafka = 'M240 290 V306 H390 V320';
+---
+<svg viewBox="0 0 600 400" aria-hidden="true">
+  <defs>
+    <clipPath id="ht-clip"><rect x="30" y="40" width="400" height="250" /></clipPath>
+    <marker id="ht-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1c1a" /></marker>
+  </defs>
+
+  <g data-part="1">
+    <rect class="box" x="30" y="40" width="420" height="250" />
+    {[90, 140, 190, 240].map((y) => <line class="lt" x1="30" x2="450" y1={y} y2={y} />)}
+    <line x1="30" x2="450" y1="120" y2="120" stroke="var(--c)" stroke-width="1.5" stroke-dasharray="6 5" />
+    <text class="cap c" x="38" y="112">Limit</text>
+    <text class="sm" x="84" y="112">slower than this is bad</text>
+    <g clip-path="url(#ht-clip)">
+      <path class="ln hl" d={d}>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-600 0" dur="12s" repeatCount="indefinite" />
+      </path>
+    </g>
+  </g>
+
+
+
+</svg>
