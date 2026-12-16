@@ -13,6 +13,20 @@ const pct = ['5%', '25%', '50%', '100%'];
     <marker id="zy-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1c1a" /></marker>
   </defs>
 
+  <g data-part="2">
+    <rect class="box" x="30" y="40" width="250" height="125" />
+    <text class="cap" x="44" y="66">Compare</text>
+    <text class="sm" x="44" y="99">errors</text>
+    <line x1="140" y1="92" x2="230" y2="92" stroke="#1d1c1a" stroke-width="6" />
+    <line x1="140" y1="104" x2="226" y2="104" stroke="var(--c)" stroke-width="6">
+      <animate attributeName="x2" values="226;238;224;232;226" dur="3s" repeatCount="indefinite" />
+    </line>
+    <text class="sm" x="44" y="143">speed</text>
+    <line x1="140" y1="136" x2="244" y2="136" stroke="#1d1c1a" stroke-width="6" />
+    <line x1="140" y1="148" x2="240" y2="148" stroke="var(--c)" stroke-width="6">
+      <animate attributeName="x2" values="240;250;236;246;240" dur="3.4s" repeatCount="indefinite" />
+    </line>
+  </g>
 
   <g data-part="1">
     <text class="lbl" x="34" y="205">visitors</text>
