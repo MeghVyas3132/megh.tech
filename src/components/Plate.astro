@@ -42,6 +42,12 @@ const Body = { zyphron: Zyphron, healthtrack: HealthTrack, floor: Floor, trikal:
   .plate .cap { font-family: var(--text); font-weight: 600; font-size: 16px; }
   .plate .big { font-family: var(--display); font-stretch: 62.5%; font-weight: 850; text-transform: uppercase; }
   .plate text.c, .plate .cf { fill: var(--c); stroke: none; }
+  /* A plate drawn small keeps only its names, set larger, so they stay readable. */
+  @container (max-width: 470px) {
+    .plate .sm { display: none; }
+    .plate .cap { font-size: 19px !important; }
+    .plate .lbl { font-size: 18px !important; }
+  }
   .plate .hl { transition: stroke .6s var(--ease), fill .6s var(--ease); }
 
 </style>
