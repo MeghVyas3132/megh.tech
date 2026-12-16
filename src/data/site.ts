@@ -77,6 +77,35 @@ export const projects: Project[] = [
     ],
     links: [{ label: 'Source', href: 'https://github.com/MeghVyas3132/Metrics-Health-Tracker' }],
   },
+  {
+    slug: 'floor',
+    name: 'Floor.eth',
+    tag: 'Web3',
+    year: '2026',
+    color: '#a5506a',
+    alt: 'Diagram: five blockchains look separate but all depend on one checker, so the token is rated unsafe, lending is paused and the attack is blocked.',
+    body: "Safety ratings for crypto assets, so lenders know the risk before a hack.",
+    stack: ['Solidity', 'Chainlink CRE', 'LayerZero', 'Aave'],
+    intro: "Lending apps accept crypto tokens as security for loans. Some of those tokens can be stolen if just one party is hacked. Floor finds those weak spots, gives each token a safety rating, and helps lenders act on it.",
+    how: [
+      { k: "Look", t: "Floor looks up who controls a token on every blockchain it lives on, and saves the proof." },
+      { k: "Rate", t: "It finds who can really release the token. For one token, the day before it was hacked, 24 of 26 paths led to the same single party." },
+      { k: "Double-check", t: "A separate Chainlink network repeats the check and signs the result. If it is given false data, it refuses." },
+      { k: "Protect", t: "A bad rating pauses new loans against that token. People can still pay back what they owe." },
+    ],
+    facts: [
+      { n: "$0", l: "is what the attacker could borrow when we replayed a real hack with Floor on" },
+      { n: "31/64", l: "bridge contracts let one message release everything they hold" },
+      { n: "624", l: "lookups your own browser can repeat to check a rating" },
+    ],
+    decisions: [
+      { k: "It can only make things safer", t: "Floor can pause lending or lower a limit. It can never move anyone's money." },
+      { k: "You do not have to trust me", t: "Your browser can repeat every step and work out the rating again. If one detail was changed, it tells you." },
+      { k: "Tested on a real attack", t: "We ran the real attacker's steps again on a copy of the blockchain. With Floor on, the attack failed." },
+    ],
+    next: "Built at ETHGlobal Mumbai in November 2026. It runs on test networks for now and has not been audited yet.",
+    links: [{ label: 'Live site', href: 'https://floor.aexiz.in' }, { label: 'Source', href: 'https://github.com/MeghVyas3132/Floor.eth' }],
+  },
 ];
 
 export const zyphron = projects[0];
