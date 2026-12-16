@@ -49,6 +49,34 @@ export const projects: Project[] = [
     next: "Next: a web dashboard, the first public release, and moving a live server with paying users onto it.",
     links: [{ label: 'Source', href: 'https://github.com/MeghVyas3132/Zyphron-OSS' }],
   },
+  {
+    slug: 'healthtrack',
+    name: 'HealthTrack',
+    tag: 'SRE',
+    year: '2025',
+    color: '#4f7596',
+    alt: 'Diagram: a pen draws how fast a website answers. When it gets too slow, an alert goes to Slack, and every result is saved as history and charts.',
+    body: "Watches your website and tells you when it is slow or down.",
+    stack: ['Python', 'FastAPI', 'Prometheus', 'Grafana', 'Kafka'],
+    intro: "HealthTrack keeps an eye on any website or API. It checks again and again if the site is up, how fast it answers and how often it fails, then shows it all on one dashboard.",
+    how: [
+      { k: "Check", t: "It visits your site on a schedule you choose." },
+      { k: "Measure", t: "It records how long each visit took and whether it worked, then marks the result green, yellow or red." },
+      { k: "Alert", t: "If several signs look bad together, it sends one message to Slack. It remembers what it sent, so you are not flooded." },
+      { k: "Show", t: "Every result is saved and drawn as charts, so you can see how the site did over time." },
+    ],
+    facts: [
+      { n: "9", l: "parts that all start with one command" },
+      { n: "8", l: "health numbers tracked for every site" },
+      { n: "1", l: "message for each problem, not fifty" },
+    ],
+    decisions: [
+      { k: "No false alarms", t: "One slow visit does not wake anyone up. A few things have to go wrong together first." },
+      { k: "One problem, one message", t: "While a problem is still going on, you hear about it once." },
+      { k: "Use tools people know", t: "The history and charts run on Prometheus and Grafana, which most teams already use." },
+    ],
+    links: [{ label: 'Source', href: 'https://github.com/MeghVyas3132/Metrics-Health-Tracker' }],
+  },
 ];
 
 export const zyphron = projects[0];
