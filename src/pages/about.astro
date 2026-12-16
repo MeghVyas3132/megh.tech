@@ -11,7 +11,36 @@ import { experience, merged, email } from '../data/site';
     <p class="cq big">I am a cloud engineer in Bengaluru. I help software get online, and stay online.</p>
   </section>
 
+  <section class="up" data-reveal>
+    <div class="up-l">
+      <h2 class="dsp h2">Open source</h2>
+      <p class="lede">I fix bugs in free tools that many companies rely on. These six fixes were accepted and are now part of them.</p>
+    </div>
+    <ol class="prs">
+      {merged.map((m) => (
+        <li>
+          <a href={m.href} target="_blank" rel="noopener">
+            <span class="org">{m.n}</span><span class="t">{m.t}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
 
+  <section class="xp" data-reveal>
+    <h2 class="dsp h2">Experience and studies</h2>
+    <div class="cards">
+      {experience.map((e) => (
+        <div class="xc">
+          <h3 class="xt">{e.title}</h3>
+          <p class="xw">{e.when}</p>
+          <p class="xb">{e.body}</p>
+          {e.tags.length > 0 && <Tags items={e.tags} />}
+          {e.cta && <a class="go" href={`mailto:${email}`}>Email me</a>}
+        </div>
+      ))}
+    </div>
+  </section>
 
 </Base>
 <style>
