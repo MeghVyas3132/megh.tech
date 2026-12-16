@@ -1,0 +1,5 @@
+# Search engines and AI assistants are all welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://megh.tech/sitemap.xml
