@@ -38,6 +38,20 @@ const item = (x: Project) => ({ href: `/work/${x.slug}/`, title: x.name, tag: x.
     </dl>
   </section>
 
+  <section class="how" style={`--c:${p.color}`}>
+    <div class="how-plate"><Plate p={p} id="plate" /></div>
+    <div>
+      <h2 class="dsp h2 how-h">How it works</h2>
+      <ol class="steps" data-steps="plate">
+        {p.how.map((h, i) => (
+          <li data-i={String(i)}>
+            <span class="k">{h.k}</span>
+            <p>{h.t}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
 
   {p.next && <p class="cq nxt" data-reveal>{p.next}</p>}
@@ -61,8 +75,20 @@ const item = (x: Project) => ({ href: `/work/${x.slug}/`, title: x.name, tag: x.
   .facts dt { font-size: 34px; line-height: 1; font-weight: 500; white-space: nowrap; }
   .facts dd { margin: 0; line-height: 1.4; }
 
+  .how { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 52px); margin-top: var(--gap); align-items: start; }
+  .how-plate { position: sticky; top: 24px; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { position: relative; padding: 22px 0 24px 20px; }
+  .steps li + li { border-top: var(--rule); }
+  .steps li::before { content: ""; position: absolute; left: 0; top: 22px; bottom: 24px; width: 4px; background: var(--c); transform: scaleY(0); transform-origin: top; transition: transform .7s var(--ease); }
+  .steps li.on::before { transform: none; }
+  .k { display: block; font-size: 26px; font-weight: 550; line-height: 1.2; }
+  .steps p { margin: 6px 0 0; }
+
   .nxt { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.3; margin-top: clamp(36px, 4vw, 60px); max-width: 46ch; }
 
+  /* Short screens, like a phone held sideways: the plate must not fill the view. */
+  @media (max-height: 560px) { .how-plate { position: static !important; } }
   @media (max-width: 900px) {
     .lead, .how, .dec-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .meta { grid-template-columns: minmax(0, 1fr); gap: 4px; }
