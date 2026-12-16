@@ -181,4 +181,14 @@ const [zyphron, ...others] = projects;
   .who b, .who-p { display: block; white-space: nowrap; }
   .who-p { font-size: 17px; }
 
+  /* Touch screens have no hover, so every card in the deck is readable as it lies. */
+  @media (hover: none) and (min-width: 981px) {
+    .card, .card:first-child, .acc .card:hover { flex-grow: 1; }
+    .card:last-child { flex-grow: 1.15; }
+    .card-in { width: auto; right: 34px; padding: 26px 8px 26px 28px; }
+    .card:last-child .card-in { right: var(--pad); }
+    .q { font-size: 21px; }
+    .av { display: none; }
+    .who b, .who-p { white-space: normal; }
+  }
 </style>
