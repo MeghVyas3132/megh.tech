@@ -27,4 +27,14 @@ addEventListener('keydown', (e) => {
   if (WORDS.includes(typed)) { e.preventDefault(); e.stopImmediatePropagation(); const w = typed; typed = ''; runCommand(w); }
 }, true);
 
+// The logo falls apart when clicked, just as the rift takes over.
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element).closest?.('.brand');
+  if (!a || reduced() || e.metaKey || e.ctrlKey) return;
+  a.querySelectorAll<SVGRectElement>('.puff rect').forEach((r) => {
+    const x = r.x.baseVal.value - 8, y = r.y.baseVal.value - 5;
+    r.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: 0.55 }, { transform: `translate(${x * (0.8 + Math.random())}px, ${y * Math.random() + 4 + Math.random() * 7}px)`, opacity: 0 }],
+      { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'forwards' }).finished.then((an) => setTimeout(() => an.cancel(), 900)).catch(() => {});
+  });
+});
 
