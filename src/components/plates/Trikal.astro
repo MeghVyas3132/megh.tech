@@ -1,0 +1,31 @@
+---
+// Trikal: the HBAR price leaves the range, the rule re-centres it at a 30 bps cost,
+// and every player writes its decision and reason to HCS. One 12 s loop.
+let d = '';
+for (let x = 30; x <= 570; x += 6) {
+  const t = Math.min(1, Math.max(0, (x - 300) / 30));
+  const lo = 165 + 7 * Math.sin(x / 17) + 4 * Math.sin(x / 7.3);
+  const hi = 95 + 6 * Math.sin(x / 13) + 3 * Math.sin(x / 5.1);
+  d += `${x === 30 ? 'M' : 'L'}${x} ${(lo + (hi - lo) * t).toFixed(1)}`;
+}
+const log = [
+  { a: '.12', t: 'rule: wait. The price is where we want it.' },
+  { a: '.3', t: 'v1: wait. Moving costs more than it would earn.' },
+  { a: '.52', t: 'rule: move. The price has left, so follow it.' },
+];
+---
+<svg viewBox="0 0 600 400" aria-hidden="true">
+
+  <g data-part="0">
+    <text class="cap" x="30" y="26" style="font-size:13px">Live price</text>
+    <rect x="30" y="40" width="540" height="190" fill="none" stroke="#1d1c1a" stroke-width="1.5" />
+    {[120, 210, 300, 390, 480].map((x) => <line class="lt dash" x1={x} x2={x} y1="40" y2="230" />)}
+    <text class="sm" x="75" y="222" text-anchor="middle">4 h</text>
+    <path class="ln hl" d={d} pathLength="1" stroke-width="2" stroke-dasharray="1 1" stroke-dashoffset="1">
+      <animate attributeName="stroke-dashoffset" keyTimes="0;.45;1" values="1;0;0" dur="12s" repeatCount="indefinite" />
+      <animate attributeName="opacity" keyTimes="0;.92;.98;1" values="1;1;0;0" dur="12s" repeatCount="indefinite" />
+    </path>
+  </g>
+
+
+</svg>
