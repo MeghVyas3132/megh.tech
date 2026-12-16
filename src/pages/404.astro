@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Megh Vyas" description="This page does not exist." noindex>
+  <section class="nf">
+    <h1 class="dsp">404</h1>
+    <p class="lede">This page rolled back before it ever shipped.</p>
+    <p><a class="go" href="/">Go to the home page</a></p>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 56vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .nf h1 { font-size: clamp(120px, 24vw, 340px); }
+  .nf p { margin: 0; }
+</style>
