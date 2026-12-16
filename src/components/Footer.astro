@@ -6,6 +6,10 @@ const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 ---
 <footer id="contact" class="foot" data-foot>
   <div class="wrap top">
+    <nav class="links" aria-label="Contact and social">
+      <a class="link" href={`mailto:${email}`}>{email}</a>
+      {socials.map((x) => <a class="link" href={x.href} rel="me noopener" target="_blank">{x.label}</a>)}
+    </nav>
     <h2 class="say">
       <span class="ln"><span>Let&rsquo;s build something</span></span>
       <span class="ln"><span>reliable together.</span></span>
@@ -62,6 +66,9 @@ const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
   .base { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding-block: 16px 24px; }
   .base::before { content: ""; position: absolute; top: 0; left: var(--pad); right: var(--pad); border-top: var(--rule); }
   .base p { margin: 0; text-align: left; font-size: 20px; }
+  /* Stacked in the footer's top left corner, beside the headline. */
+  .top { position: relative; }
+  .links { position: absolute; top: 8px; left: var(--pad); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; line-height: 1.35; }
   @media (max-width: 960px) {
     .top { display: flex; flex-direction: column; }
     .links { position: static; order: 1; flex-flow: row wrap; justify-content: center; gap: 18px 24px; margin-bottom: 30px; }
