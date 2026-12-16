@@ -159,3 +159,37 @@ function denied() {
   setTimeout(() => s.remove(), 2400);
 }
 
+/* ---------- sudo rm -rf /: everything falls, then Zyphron puts it back ---------- */
+let falling = false;
+async function collapse(say: (t: string, cls?: string) => void) {
+  if (falling) return;
+  falling = true;
+  say('removing /header /skills /photos ...');
+  const picked: Element[] = [];
+  if (!reduced()) {
+    for (const n of document.querySelectorAll('.mast > *, main :is(h1, h2, h3, p, li, dt, dd, .art, .face, .plate, .stamp, .card, .cell, pre), footer :is(h2, form, .key, p, a, .sig)')) {
+      const b = n.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > innerHeight || !b.width || picked.some((p) => p.contains(n))) continue;
+      picked.push(n);
+      if (picked.length > 220) break;
+    }
+    root.classList.add('egg-fall');
+  }
+  const anims = picked.map((n) => {
+    const b = n.getBoundingClientRect();
+    return n.animate([{ transform: 'none' }, { transform: `translate(${(Math.random() - 0.5) * 120}px, ${innerHeight - b.top + 80}px) rotate(${(Math.random() - 0.5) * 70}deg)` }],
+      { duration: 750 + Math.random() * 350, delay: (1 - b.top / innerHeight) * 320 + Math.random() * 260, easing: 'cubic-bezier(.55,0,.9,.5)', fill: 'both' });
+  });
+  await wait(1900);
+  say('health check failed. errors: 100%', 'bad');
+  await wait(800);
+  say('rolling back to the last good version ...');
+  await wait(500);
+  anims.forEach((a) => { a.updatePlaybackRate(-0.9); a.play(); });
+  await Promise.race([Promise.all(anims.map((a) => a.finished.catch(() => {}))), wait(2600)]);
+  anims.forEach((a) => a.cancel());
+  root.classList.remove('egg-fall');
+  say('restored. This is why I built Zyphron.', 'good');
+  falling = false;
+}
+
