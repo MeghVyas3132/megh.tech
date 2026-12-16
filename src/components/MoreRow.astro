@@ -1,0 +1,26 @@
+---
+// Previous and next, side by side. Text only.
+interface Item { href: string; title: string; tag?: string; body: string }
+interface Props { title: string; left: Item; right: Item }
+const { title, left, right } = Astro.props;
+---
+<nav class="more" aria-label={title} data-reveal>
+  {[left, right].map((it) => (
+    <a href={it.href}>
+      <span class="t">{it.title}{it.tag && <span class="tag">{it.tag}</span>}</span>
+      <span class="b">{it.body}</span>
+    </a>
+  ))}
+</nav>
+<style>
+  .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--gap); border-top: var(--rule); }
+  .more a { padding: 24px 36px 0 0; }
+  .more a + a { padding: 24px 0 0 36px; border-left: var(--rule); }
+  .t { display: block; font-size: 26px; font-weight: 550; line-height: 1.2; }
+  .b { display: block; margin-top: 6px; }
+  .more a:hover .t { color: var(--accent); }
+  @media (max-width: 720px) {
+    .more { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .more a + a { padding-left: 0; border-left: 0; border-top: var(--rule); }
+  }
+</style>
