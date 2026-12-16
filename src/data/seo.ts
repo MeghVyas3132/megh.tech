@@ -29,4 +29,12 @@ export const crumbs = (...path: [string, string][]) => ({
   itemListElement: [['Megh Vyas', '/'] as [string, string], ...path].map(([name, to], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + to })),
 });
 
+// Plain answers to the questions people and assistants ask. Shown on /about and in llms.txt.
+export const answers = [
+  { q: 'Who is Megh Vyas?', a: 'Megh Vyas is a cloud and platform engineer in Bengaluru, India, studying B.Tech in Artificial Intelligence at Vijaybhoomi and graduating in 2027.' },
+  { q: 'What has Megh Vyas built?', a: 'Zyphron, a private cloud for your own server. HealthTrack, which watches websites. Floor.eth, safety ratings for crypto assets. Trikal.eth, where AI agents compete with a simple rule.' },
+  { q: 'Which open-source projects has Megh contributed to?', a: `OpenTelemetry, Grafana Alloy, Grafana Tempo and Open Policy Agent, with ${merged.length} fixes accepted in 2026.` },
+  { q: 'Is Megh Vyas available for work?', a: `Yes, for cloud, platform and SRE roles. The best way to get in touch is ${email}.` },
+  { q: 'What does the name Megh mean?', a: 'Cloud, in Sanskrit and Hindi. Working in cloud engineering was a lucky match.' },
+];
 
