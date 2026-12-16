@@ -68,6 +68,21 @@ const [zyphron, ...others] = projects;
     </div>
   </section>
 
+  <!-- The other three -->
+  <section class="also">
+    <h2 class="dsp h2" data-reveal>Also built</h2>
+    <div class="also-grid">
+      {others.map((p) => (
+        <a class="also-c" href={`/work/${p.slug}/`} data-reveal>
+          <Plate p={p} />
+          <h3>{p.name}<span class="tag">{p.tag}</span></h3>
+          <p>{p.body}</p>
+          <span class="go">How it works</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
 </Base>
 
 <style>
@@ -105,5 +120,11 @@ const [zyphron, ...others] = projects;
   .zy-steps { list-style: none; margin: 0; padding: 0; }
   .zy-steps li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 16px 0; line-height: 1.42; }
   .zy-steps li + li { border-top: var(--rule); }
+
+  /* Also built */
+  .also-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 2.6vw, 40px); margin-top: 26px; }
+  .also-c { display: block; }
+  .also-c h3 { margin: 16px 0 0; font-size: 26px; font-weight: 550; line-height: 1.2; }
+  .also-c p { margin: 6px 0 10px; }
 
 </style>
