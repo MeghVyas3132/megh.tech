@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import MoreRow from '../../components/MoreRow.astro';
 import { getCollection, render } from 'astro:content';
 import { PERSON, SITE, crumbs } from '../../data/seo';
 import { cards, merged } from '../../data/site';
@@ -48,6 +49,7 @@ const item = (p: typeof post) => ({ href: `/writing/${p.id}/`, title: cards[p.id
       </dl>
     </aside>
   </div>
+  <MoreRow title="More writing" left={item(prev)} right={item(next)} />
 </Base>
 <style>
   .head { border-bottom: var(--rule); padding-bottom: 20px; }
