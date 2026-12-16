@@ -159,6 +159,7 @@ export const merged = [
   { n: 'Grafana Tempo', t: 'Correct searches are no longer rejected', href: 'https://github.com/grafana/tempo/pull/8610' },
   { n: 'OpenTelemetry', t: 'Data no longer goes missing without a warning', href: 'https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/53969' },
   { n: 'OpenTelemetry', t: 'Test data is sent on time, not minutes late', href: 'https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/54021' },
+  { n: 'Grafana Operator', t: 'Zipped dashboards can no longer use up all the memory', href: 'https://github.com/grafana/grafana-operator/pull/3103' },
 ];
 
 export const experience = [
@@ -175,4 +176,5 @@ export const cards: Record<string, { quote: string; name: string; pr: string; in
   'tempo-traceql-lexer-scope': { quote: 'Correct searches were being rejected. The fix was one small line.', name: 'Grafana Tempo', pr: 'PR #8610, merged', ini: 'T', merged: '2026-12-11' },
   'otel-spanmetrics-zero-sum': { quote: 'Everything said success. Some of the data never arrived.', name: 'OpenTelemetry', pr: 'PR #53969, merged', ini: 'OT', merged: '2026-12-15' },
   'otel-telemetrygen-batch-timeout': { quote: 'My first fix had a hidden bug. The reviewer caught it before users did.', name: 'OpenTelemetry', pr: 'PR #54021, merged', ini: 'OT', merged: '2026-12-15' },
+  'grafana-operator-gzip-limit': { quote: 'A 1 MB file could make it use 1 GB of memory. Now there is a limit.', name: 'Grafana Operator', pr: 'PR #3103, merged', ini: 'GO', merged: '2026-12-16' },
 };
