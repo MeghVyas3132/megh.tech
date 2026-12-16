@@ -1,0 +1,62 @@
+---
+// Skills as a filled-in crossword. Each word is a tool, each clue says what it is for.
+type W = { w: string; r: number; c: number; d: 'a' | 'd'; name: string; clue: string };
+const words: W[] = [
+  { w: 'PYTHON', r: 10, c: 8, d: 'a', name: 'Python', clue: 'My language for AI and APIs.' },
+  { w: 'TYPESCRIPT', r: 1, c: 0, d: 'd', name: 'TypeScript', clue: 'For websites and dashboards.' },
+  { w: 'SOLIDITY', r: 3, c: 9, d: 'd', name: 'Solidity', clue: 'For programs on a blockchain.' },
+  { w: 'GO', r: 9, c: 12, d: 'd', name: 'Go', clue: 'My first choice for servers and tools.' },
+];
+const COLS = 15, ROWS = 11;
+type Cell = { ch: string; r: number; c: number; in: number[]; n?: number; t: number };
+const cells = new Map<string, Cell>();
+// Words are written in one after another, each letter a beat after the last.
+const order = [...words.keys()].sort((a, b) => words[a].r + words[a].c - words[b].r - words[b].c);
+order.forEach((wi, k) => {
+  const w = words[wi];
+  [...w.w].forEach((ch, i) => {
+    const r = w.r + (w.d === 'd' ? i : 0), c = w.c + (w.d === 'a' ? i : 0), key = `${r},${c}`;
+    const had = cells.get(key);
+    if (had) had.in.push(wi); else cells.set(key, { ch, r, c, in: [wi], t: k * 110 + i * 55 });
+  });
+});
+const starts = [...new Set(words.map((w) => w.r * COLS + w.c))].sort((a, b) => a - b);
+const num = (w: W) => starts.indexOf(w.r * COLS + w.c) + 1;
+words.forEach((w) => { cells.get(`${w.r},${w.c}`)!.n = num(w); });
+const list = (d: 'a' | 'd') => words.map((w, i) => ({ ...w, i, n: num(w) })).filter((w) => w.d === d).sort((a, b) => a.n - b.n);
+---
+<div class="cw" data-cw>
+  <div class="grid" aria-hidden="true" style={`--cols:${COLS};--rows:${ROWS}`}>
+    {[...cells.values()].map((x) => (
+      <span class="cell" data-in={x.in.join(' ')} style={`grid-area:${x.r + 1}/${x.c + 1};--t:${x.t}ms`}>{x.n && <i>{x.n}</i>}<b>{x.ch}</b></span>
+    ))}
+  </div>
+  <div class="clues">
+    {([['Across', 'a'], ['Down', 'd']] as const).map(([h, d]) => (
+      <div>
+        <h3>{h}</h3>
+        <ul>
+          {list(d).map((w) => <li data-w={w.i}><span class="n" aria-hidden="true">{w.n}</span><span><b>{w.name}</b> {w.clue}</span></li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .cw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 3.6vw, 60px); margin-top: 28px; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); container-type: inline-size; padding: 0 1px 1px 0; }
+  .cell { position: relative; aspect-ratio: 1; display: grid; place-items: center; margin: 0 -1px -1px 0; background: var(--wine); color: var(--on-wine); border: 1px solid var(--ink); transition: background-color .35s var(--ease), color .35s var(--ease); }
+  .cell b { font-weight: 600; font-size: 3.5cqi; line-height: 1; padding-top: .12em; transition: opacity .3s var(--t), transform .5s var(--t) var(--ease); }
+  .cell i { position: absolute; top: 5%; left: 8%; font: 500 max(7px, 1.45cqi)/1 var(--text); }
+  :global(.js) .cw:not(.in) .cell b { opacity: 0; transform: translateY(-.3em) rotate(-8deg); }
+  .cell.hi { background: var(--tan); color: var(--on-tan); }
+  .clues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .clues h3 { margin: 0 0 6px; font-size: 18px; font-weight: 420; font-style: italic; }
+  .clues ul { list-style: none; margin: 0; padding: 0; }
+  .clues li { display: grid; grid-template-columns: 24px 1fr; padding: 5px 0; line-height: 1.35; font-size: 18px; cursor: default; transition: opacity .35s var(--ease); }
+  .clues b { font-weight: 600; }
+  .n { color: var(--ink-soft); font-size: 15px; padding-top: 2px; }
+  .clues.pick li:not(.hi) { opacity: .5; }
+  @media (max-width: 1100px) { .cw { grid-template-columns: minmax(0, 1fr); } .grid { max-width: 640px; width: 100%; } }
+  @media (max-width: 480px) { .clues { grid-template-columns: minmax(0, 1fr); gap: 20px; } .cell b { font-size: 3.7cqi; padding: .34em 0 0 .3em; } .cell i { font-size: 6.5px; top: 4%; left: 6%; } }
+</style>
