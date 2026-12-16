@@ -32,6 +32,10 @@ const item = (p: typeof post) => ({ href: `/writing/${p.id}/`, title: cards[p.id
     <p class="lede">{post.data.description}</p>
   </header>
   <div class="cols">
+    <nav class="toc" aria-label="In this story">
+      <p class="it">In this story</p>
+      <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </nav>
     <article class="prose"><Content /></article>
   </div>
 </Base>
