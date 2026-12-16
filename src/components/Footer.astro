@@ -33,6 +33,10 @@ const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
     </div>
   </div>
   <div class="wrap base">
+    <p class="it">Fine, we&rsquo;ll ship your laptop.</p>
+    <svg class="sig" viewBox="262 590 570 180" aria-hidden="true">
+      <path pathLength="1" d="M277 768C296 706 322 622 342 619C362 618 347 718 362 722C376 722 408 616 426 609C436 608 416 752 440 756C460 757 470 684 483 682C493 682 485 738 500 738C512 738 512 710 521 710C530 710 528 737 541 736C552 735 552 721 566 721C582 722 592 744 620 744C644 743 648 730 668 730C690 731 700 750 726 751C746 751 748 744 770 745C792 746 800 745 815 738" />
+    </svg>
   </div>
 </footer>
 <style>
@@ -69,6 +73,9 @@ const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
   /* Stacked in the footer's top left corner, beside the headline. */
   .top { position: relative; }
   .links { position: absolute; top: 8px; left: var(--pad); display: flex; flex-direction: column; align-items: flex-start; gap: 5px; line-height: 1.35; }
+  .sig { width: 170px; fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .sig path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s 1s cubic-bezier(.5, 0, .3, 1); }
+  :global(.js) .foot:not(.up) .sig path { stroke-dashoffset: 1; }
   @media (max-width: 960px) {
     .top { display: flex; flex-direction: column; }
     .links { position: static; order: 1; flex-flow: row wrap; justify-content: center; gap: 18px 24px; margin-bottom: 30px; }
