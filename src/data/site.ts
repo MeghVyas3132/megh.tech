@@ -153,6 +153,12 @@ export const projects: Project[] = [
 export const zyphron = projects[0];
 
 
+export const experience = [
+  { title: 'Open to new roles!', when: 'Graduating 2027', body: 'Looking for cloud, platform and SRE roles.', tags: [] as string[], cta: true },
+  { title: 'SDE-L1, Aigenthix', when: '2025 to 2026', body: 'Built backend services and looked after how they are deployed.', tags: [] as string[] },
+  { title: 'Salesforce intern, Codiot', when: '2025', body: 'Worked as a Salesforce developer and admin.', tags: [] as string[] },
+  { title: 'B.Tech AI, Vijaybhoomi', when: '2023 to 2027', body: 'Degree in Artificial Intelligence.', tags: [] as string[] },
+];
 
 // Accordion cards, keyed by post id (file name without the number prefix).
 export const cards: Record<string, { quote: string; name: string; pr: string; ini: string; merged: string }> = {
