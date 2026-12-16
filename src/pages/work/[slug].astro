@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Plate from '../../components/Plate.astro';
+import MoreRow from '../../components/MoreRow.astro';
 import { PERSON, SITE, crumbs } from '../../data/seo';
 import { projects, type Project } from '../../data/site';
 
@@ -67,6 +68,7 @@ const item = (x: Project) => ({ href: `/work/${x.slug}/`, title: x.name, tag: x.
 
   {p.next && <p class="cq nxt" data-reveal>{p.next}</p>}
 
+  <MoreRow title="More projects" left={item(prev)} right={item(next)} />
 </Base>
 <style>
   .head { container-type: inline-size; margin-top: 14px; }
