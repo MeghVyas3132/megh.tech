@@ -174,4 +174,5 @@ export const cards: Record<string, { quote: string; name: string; pr: string; in
   'alloy-fmt-tabwriter': { quote: 'A tool that tidies code was also changing the text inside it.', name: 'Grafana Alloy', pr: 'PR #7947, merged', ini: 'A', merged: '2026-12-15' },
   'tempo-traceql-lexer-scope': { quote: 'Correct searches were being rejected. The fix was one small line.', name: 'Grafana Tempo', pr: 'PR #8610, merged', ini: 'T', merged: '2026-12-11' },
   'otel-spanmetrics-zero-sum': { quote: 'Everything said success. Some of the data never arrived.', name: 'OpenTelemetry', pr: 'PR #53969, merged', ini: 'OT', merged: '2026-12-15' },
+  'otel-telemetrygen-batch-timeout': { quote: 'My first fix had a hidden bug. The reviewer caught it before users did.', name: 'OpenTelemetry', pr: 'PR #54021, merged', ini: 'OT', merged: '2026-12-15' },
 };
