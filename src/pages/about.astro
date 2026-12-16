@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Tags from '../components/Tags.astro';
+import { PERSON, SITE, answers, crumbs } from '../data/seo';
+import { experience, merged, email } from '../data/site';
+---
+<Base type="profile" schema={[{ '@type': 'ProfilePage', url: `${SITE}/about/`, name: 'About Megh Vyas', mainEntity: { '@id': PERSON } }, crumbs(['About', '/about/'])]} title="About Megh Vyas | Cloud Engineer in Bengaluru" description="Megh Vyas is a cloud and platform engineer in Bengaluru who helps software get online and stay online.">
+  <h1 class="dsp top">About me</h1>
+  <section class="me">
+    <div class="art me-pic"><img src="/art/me-side.webp" srcset="/art/me-side-480.webp 480w, /art/me-side.webp 756w" sizes="260px" alt="Painted side profile of Megh Vyas with a gold pixel cloud over his glasses" width="756" height="1024" fetchpriority="high" /></div>
+    <p class="cq big">I am a cloud engineer in Bengaluru. I help software get online, and stay online.</p>
+  </section>
+
+
+
+</Base>
+<style>
+  .top { font-size: clamp(60px, 8.4vw, 122px); margin-top: clamp(22px, 2.6vw, 38px); }
+  .me { display: grid; grid-template-columns: clamp(180px, 19vw, 260px) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 52px); align-items: center; margin-top: 22px; }
+  .me-pic { aspect-ratio: 4 / 5; }
+  .me-pic img { object-position: 50% 22%; }
+  .big { font-size: clamp(27px, 3.1vw, 44px); max-width: 28ch; }
+  .up { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: var(--gap); align-items: start; }
+  .up-l .lede { margin-top: 18px; }
+  .prs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+  .prs a { display: block; height: 100%; padding: 12px 0 16px; border-bottom: var(--rule); line-height: 1.35; }
+  .org { display: block; font-size: 17px; color: var(--ink-soft); }
+  .t { display: block; font-size: 21px; font-weight: 500; transition: color .4s var(--ease); }
+  .prs a:hover .t { color: var(--accent); }
+  .xp, .qa { margin-top: var(--gap); }
+  .qa dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 52px; margin: 22px 0 0; }
+  .qa dt { font-size: 21px; font-weight: 550; line-height: 1.3; }
+  .qa dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+  @media (max-width: 720px) { .qa dl { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 22px; }
+  .xt { margin: 0; font-size: 23px; font-weight: 550; line-height: 1.25; }
+  .xw { margin: 4px 0 0; color: var(--ink-soft); font-size: 17px; }
+  .xb { margin: 10px 0 8px; }
+  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .up { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .cards, .prs, .me { grid-template-columns: minmax(0, 1fr); } .me-pic { width: 190px; } .cards { gap: 24px; } }
+</style>
