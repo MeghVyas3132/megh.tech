@@ -1,0 +1,35 @@
+---
+// Floor: routes that look independent collapse onto only one, the grade drops to BREACHED,
+// CRE re-checks it, the Aave reserve freezes and the attack transaction bounces. One 12 s loop.
+const chains = ['ETH', 'ARB', 'BASE', 'OP', 'LINEA'];
+const ys = [70, 135, 200, 265, 330];
+const spread = [110, 110, 200, 290, 290];
+const route = (y: number, v: number) => `M104 ${y} C175 ${y} 185 ${v} 235 ${v}`;
+const kt = '0;.18;.3;.9;1';
+---
+<svg viewBox="0 0 600 400" aria-hidden="true">
+  <defs>
+    <marker id="fl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d1c1a" /></marker>
+    <pattern id="fl-h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--c)" stroke-width="3" /></pattern>
+  </defs>
+
+  <g data-part="0">
+    <text class="sm" x="104" y="30">the paths a token can take</text>
+    {chains.map((c, i) => (
+      <>
+        <text class="cap" x="70" y={ys[i] + 5} text-anchor="end" style="font-size:12px">{c}</text>
+        <circle class="box hl" cx="90" cy={ys[i]} r="14" />
+        <path class="ln" d={route(ys[i], spread[i])}>
+          <animate attributeName="d" keyTimes={kt} values={[route(ys[i], spread[i]), route(ys[i], spread[i]), route(ys[i], 200), route(ys[i], 200), route(ys[i], spread[i])].join(';')} dur="12s" repeatCount="indefinite" />
+        </path>
+      </>
+    ))}
+    <line x1="112" x2="112" y1="46" y2="350" stroke="var(--c)" stroke-width="2" stroke-dasharray="4 5" opacity="0">
+      <animateTransform attributeName="transform" type="translate" keyTimes="0;.18;1" values="0 0;118 0;118 0" dur="12s" repeatCount="indefinite" />
+      <animate attributeName="opacity" keyTimes="0;.02;.17;.2;1" values="0;1;1;0;0" dur="12s" repeatCount="indefinite" />
+    </line>
+  </g>
+
+
+
+</svg>
