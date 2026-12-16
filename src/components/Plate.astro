@@ -50,4 +50,15 @@ const Body = { zyphron: Zyphron, healthtrack: HealthTrack, floor: Floor, trikal:
   }
   .plate .hl { transition: stroke .6s var(--ease), fill .6s var(--ease); }
 
+  /* Steps: the active part keeps full ink and turns its highlights to colour, the rest recede. */
+  .plate [data-part] { transition: opacity .6s var(--ease); }
+  .plate[data-step] [data-part] { opacity: .45; }
+  .plate[data-step="0"] [data-part~="0"],
+  .plate[data-step="1"] [data-part~="1"],
+  .plate[data-step="2"] [data-part~="2"],
+  .plate[data-step="3"] [data-part~="3"] { opacity: 1; }
+  .plate[data-step="0"] [data-part~="0"] .hl,
+  .plate[data-step="1"] [data-part~="1"] .hl,
+  .plate[data-step="2"] [data-part~="2"] .hl,
+  .plate[data-step="3"] [data-part~="3"] .hl { stroke: var(--c); }
 </style>
