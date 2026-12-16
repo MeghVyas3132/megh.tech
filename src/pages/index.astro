@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import Crossword from '../components/Crossword.astro';
 import Plate from '../components/Plate.astro';
 import { PERSON, SITE } from '../data/seo';
 import { timeline, projects, cards } from '../data/site';
@@ -34,6 +35,12 @@ const [zyphron, ...others] = projects;
         </div>
       ))}
     </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="sk">
+    <h2 class="dsp h2" data-reveal>Skills</h2>
+    <Crossword />
   </section>
 
 </Base>
