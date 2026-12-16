@@ -352,6 +352,37 @@ export async function command(raw: string) {
 
 async function exec(cmd: string, arg: string, line: string) {
   switch (cmd) {
+    case 'help':
+      say('ping      is the server alive?');
+      say('htop      what is running in here');
+      say('sudo      go on, try it');
+      say('ls        what I have built');
+      say('open      open zyphron, open writing ...');
+      say('whoami    a hard question');
+      say('uptime    how long you have been here');
+      say('exit      close this');
+      say('Tab finishes a word. Up brings back the last one.', 'dim');
+      return;
+    case 'ping': {
+      const host = arg || 'megh';
+      if (!/^(megh(\.tech)?|localhost)$/.test(host)) { say(`ping: ${host}: I only answer for megh.`); return; }
+      say(`PING ${host}: 56 bytes of data.`);
+      const times: number[] = [];
+      const mine = term;
+      for (let i = 1; i <= 4; i++) {
+        if (term !== mine) return;
+        ripple();
+        const t0 = performance.now();
+        let ok = true;
+        try { await fetch(`/favicon.svg?ping=${i}-${Math.round(t0)}`, { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(3000) }); } catch { ok = false; }
+        const ms = performance.now() - t0;
+        if (ok) { times.push(ms); say(`64 bytes from ${host}: seq=${i} time=${ms.toFixed(1)} ms`); } else say(`seq=${i} no answer. Is your internet on?`, 'bad');
+        await wait(780);
+      }
+      say(`4 sent, ${times.length} received, ${Math.round((1 - times.length / 4) * 100)}% lost.${times.length ? ` Average ${(times.reduce((a, b) => a + b, 0) / times.length).toFixed(1)} ms.` : ''}`, times.length ? 'good' : 'bad');
+      if (times.length) say('Those are real numbers, by the way.', 'dim');
+      return;
+    }
     default: say(`${line.split(' ')[0]}: command not found. Try help.`, 'bad');
   }
 }
