@@ -49,3 +49,26 @@ function draw(scene: Scene) {
   requestAnimationFrame(tick);
 }
 
+/* ---------- ping: a ring of pixels leaves the cloud ---------- */
+function ripple() {
+  if (reduced()) return;
+  const b = document.querySelector('.brand')?.getBoundingClientRect();
+  const x0 = b && b.bottom > 0 ? b.left + b.width / 2 : innerWidth / 2;
+  const y0 = b && b.bottom > 0 ? b.top + b.height / 2 : 0;
+  const S = 12;
+  draw((c, t, _dt, w, h) => {
+    const R = Math.hypot(Math.max(x0, w - x0), h), p = t / 1.5, r = R * (1 - (1 - p) ** 2);
+    const n = Math.ceil((Math.PI * 2 * r) / S), seen = new Set<number>();
+    c.globalAlpha = 0.75 * (1 - p) ** 1.3;
+    c.fillStyle = WINE;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const gx = Math.round((x0 + Math.cos(a) * r) / S), gy = Math.round((y0 + Math.sin(a) * r) / S);
+      if (gx < 0 || gy < 0 || gx * S > w || gy * S > h || seen.has(gy * 9999 + gx)) continue;
+      seen.add(gy * 9999 + gx);
+      c.fillRect(gx * S - S / 3, gy * S - S / 3, S * 0.66, S * 0.66);
+    }
+    return p < 1;
+  });
+}
+
