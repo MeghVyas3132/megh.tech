@@ -114,5 +114,9 @@ a:hover .art img { transform: scale(1.03); }
 .back { display: inline-block; margin-top: 22px; font-size: 18px; }
 
 
+/* Scroll reveal: added by a tiny observer, content stays visible without JS. */
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+.js [data-reveal].in { opacity: 1; transform: none; }
+
 
 
