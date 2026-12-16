@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '../styles/global.css';
 import displayLatin from '@fontsource-variable/noto-serif-display/files/noto-serif-display-latin-wdth-normal.woff2?url';
 import Cloud from '../components/Cloud.astro';
+import Footer from '../components/Footer.astro';
 
 import { SITE, keywords, person, summary, website } from '../data/seo';
 
@@ -57,6 +58,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
   </div>
+  {footer ? <Footer /> : <div class="end"></div>}
   <script src="../scripts/rift.ts"></script>
   <script src="../scripts/crossword.ts"></script>
   <script src="../scripts/toc.ts"></script>
