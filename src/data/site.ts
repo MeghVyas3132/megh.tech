@@ -20,8 +20,38 @@ export type Project = {
 
 // Facts come from each repository's README. Plates are drawn in ink with one colour each.
 export const projects: Project[] = [
+  {
+    slug: 'zyphron',
+    name: 'Zyphron',
+    tag: 'Lead',
+    year: '2026',
+    color: '#5f8a6a',
+    alt: 'Diagram: new code is tested, then shown to 5 percent of visitors and slowly to everyone, while its errors and speed are compared with the old version.',
+    body: "Your own private cloud, on a server you already have.",
+    stack: ['Go', 'Docker', 'Caddy', 'Postgres'],
+    intro: "Zyphron turns any Linux server into your own private cloud. You push code to GitHub, and it tests the app, puts it online and keeps it running. If a new version misbehaves, it brings the old one back by itself.",
+    how: [
+      { k: "Push", t: "You push your code to GitHub. Zyphron tests it and builds it, with nothing extra to set up." },
+      { k: "Try", t: "The new version goes to 5% of visitors first, then 25%, then 50%, then everyone. The site stays up the whole time." },
+      { k: "Compare", t: "At each step, Zyphron checks if the new version is slower or has more errors than the old one." },
+      { k: "Decide", t: "If it is fine, everyone gets it. If not, the old version is back in seconds and you get an email that says why." },
+    ],
+    facts: [
+      { n: "1", l: "program that does the work of three" },
+      { n: "4", l: "small steps before a new version reaches everyone" },
+      { n: "0", l: "visitors who have to pass through Zyphron itself" },
+    ],
+    decisions: [
+      { k: "It remembers what should be running", t: "You say what you want online, and Zyphron keeps the server that way. If its main part goes down, your apps stay up." },
+      { k: "Numbers decide, not people", t: "Nobody has to sit and watch a graph. Errors and slow pages undo a bad release automatically." },
+      { k: "Simple parts", t: "It is made for one person with one server, so I used tools that are well known and easy to fix." },
+    ],
+    next: "Next: a web dashboard, the first public release, and moving a live server with paying users onto it.",
+    links: [{ label: 'Source', href: 'https://github.com/MeghVyas3132/Zyphron-OSS' }],
+  },
 ];
 
+export const zyphron = projects[0];
 
 
 
