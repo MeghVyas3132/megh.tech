@@ -116,6 +116,9 @@ a:hover .art img { transform: scale(1.03); }
 /* Back link, project and post pages */
 .back { display: inline-block; margin-top: 22px; font-size: 18px; }
 
+/* Thumb-sized touch areas around small links, without moving anything. */
+.mast nav a, .link, .go { position: relative; }
+.mast nav a::after, .link::after, .go::after { content: ""; position: absolute; inset: -9px -5px; }
 
 /* Scroll reveal: added by a tiny observer, content stays visible without JS. */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
