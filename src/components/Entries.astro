@@ -1,18 +1,20 @@
 ---
 // The list used by both /work and /writing.
-interface Entry { href: string; label: string; meta: string[]; title: string; body: string }
+// `live` is an optional second link (a project's running site), shown beside the title.
+interface Entry { href: string; label: string; meta: string[]; title: string; body: string; live?: string }
 interface Props { title: string; line: string; items: Entry[] }
 const { title, line, items } = Astro.props;
 ---
 <header class="wr"><h1 class="dsp">{title}</h1><p class="lede wr-d">{line}</p></header>
 <ol class="list">
   {items.map((e) => (
-    <li data-reveal>
-      <a href={e.href}>
-        <span class="meta"><span class="org">{e.label}</span>{e.meta.map((m) => <span class="it">{m}</span>)}</span>
-        <span class="cq t">{e.title}</span>
-        <span class="d">{e.body}</span>
-      </a>
+    <li data-reveal class="item">
+      <span class="meta"><span class="org">{e.label}</span>{e.meta.map((m) => <span class="it">{m}</span>)}</span>
+      <span class="head">
+        <a class="cq t" href={e.href}>{e.title}</a>
+        {e.live && <a class="live" href={e.live} target="_blank" rel="noopener">{new URL(e.live).host} <span aria-hidden="true">&nearr;</span></a>}
+      </span>
+      <span class="d">{e.body}</span>
     </li>
   ))}
 </ol>
@@ -22,11 +24,18 @@ const { title, line, items } = Astro.props;
   .wr-d { margin-top: 8px; }
   .list { list-style: none; padding: 0; margin: 0; }
   .list li + li { border-top: var(--rule); }
-  .list a { display: grid; grid-template-columns: 250px minmax(0, 1fr); column-gap: 40px; padding: 18px 0 20px; }
+  /* The whole row opens the project page: the title link's ::after covers it. The live link sits above that layer. */
+  .item { position: relative; display: grid; grid-template-columns: 250px minmax(0, 1fr); column-gap: 40px; padding: 18px 0 20px; }
+  .t::after { content: ''; position: absolute; inset: 0; }
+  .t:focus-visible { outline: none; }
+  .t:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 18px; row-gap: 2px; }
+  .live { position: relative; z-index: 1; font-size: 16px; font-style: italic; color: var(--ink-soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .3s var(--ease); }
+  .live:hover, .live:focus-visible { color: var(--accent); }
   .meta { grid-row: span 2; display: flex; flex-direction: column; gap: 2px; font-size: 17px; line-height: 1.4; color: var(--ink-soft); }
   .org { font-size: 19px; font-weight: 600; color: var(--ink); }
   .t { font-size: clamp(25px, 2.3vw, 33px); font-weight: 500; transition: color .4s var(--ease); }
   .d { grid-column: 2; margin-top: 6px; max-width: 70ch; }
-  .list a:hover .t { color: var(--accent); }
-  @media (max-width: 720px) { .list a { grid-template-columns: minmax(0, 1fr); } .meta { grid-row: auto; margin-bottom: 8px; } .d { grid-column: 1; } }
+  .item:hover .t { color: var(--accent); }
+  @media (max-width: 720px) { .item { grid-template-columns: minmax(0, 1fr); } .meta { grid-row: auto; margin-bottom: 8px; } .d { grid-column: 1; } }
 </style>

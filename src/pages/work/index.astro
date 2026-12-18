@@ -6,6 +6,6 @@ import { projects } from '../../data/site';
 ---
 <Base title="Work by Megh Vyas | Zyphron, HealthTrack, Floor.eth, Trikal.eth" schema={[crumbs(['Work', '/work/'])]} description="Projects by Megh Vyas: a private cloud, website monitoring, crypto safety ratings and AI agents.">
   <Entries title="Work" line="Four things I built, what they do and how they work." items={projects.map((p) => (
-    { href: `/work/${p.slug}/`, label: p.tag === 'Lead' ? 'Lead project' : p.tag, meta: [p.year, p.stack.slice(0, 3).join(', ')], title: p.name, body: p.intro }
+    { href: `/work/${p.slug}/`, label: p.tag === 'Lead' ? 'Lead project' : p.tag, meta: [p.year, p.stack.slice(0, 3).join(', ')], title: p.name, body: p.intro, live: p.links.find((l) => l.label !== 'Source')?.href }
   ))} />
 </Base>
