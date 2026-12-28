@@ -73,10 +73,10 @@ function cover() {
   return run(COVER, (l) => l);
 }
 
-function reveal() {
+function reveal(ms = REVEAL) {
   if (!covered || !ctx) return Promise.resolve();
   covered = false;
-  const done = run(REVEAL, (l) => 1 - l);
+  const done = run(ms, (l) => 1 - l);
   const id = runId;
   // Give the full-screen canvas back when it is not in use.
   return done.then(() => { if (id === runId && cv) cv.width = cv.height = 0; });
@@ -89,7 +89,7 @@ export function openFromInk(onFilled: () => void) {
   ctx.fillRect(0, 0, innerWidth, innerHeight);
   covered = true;
   onFilled();
-  return reveal();
+  return reveal(900);
 }
 
 document.addEventListener('astro:before-preparation', (ev: any) => {

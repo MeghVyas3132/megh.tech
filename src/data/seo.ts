@@ -1,5 +1,5 @@
 // One description of who Megh is, used by every page, the sitemap and llms.txt. Keep it true and in one place.
-import { projects, socials, email, cards, merged } from './site';
+import { projects, socials, email, resume, cards, merged } from './site';
 
 export const SITE = 'https://megh.tech';
 export const PERSON = `${SITE}/#megh`;
@@ -20,7 +20,7 @@ export const person = {
   email: `mailto:${email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
   affiliation: { '@type': 'CollegeOrUniversity', name: 'Vijaybhoomi University' },
-  knowsAbout: ['Cloud computing', 'Platform engineering', 'Site reliability engineering', 'DevOps', 'Go', 'Python', 'Docker', 'Kubernetes', 'Prometheus', 'Grafana', 'OpenTelemetry', 'Open Policy Agent', 'Solidity', 'Web3'],
+  knowsAbout: ['Cloud computing', 'Platform engineering', 'Site reliability engineering', 'DevOps', 'Go', 'Docker', 'Kubernetes', 'Prometheus', 'Grafana', 'OpenTelemetry', 'Open Policy Agent', 'Solidity', 'Web3'],
   sameAs: socials.map((s) => s.href),
 };
 export const website = { '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Megh Vyas', alternateName: 'megh.tech', inLanguage: 'en', publisher: { '@id': PERSON } };
@@ -49,7 +49,7 @@ Megh Vyas (also written Megh, GitHub: MeghVyas3132) is the only person described
 - Location: Bengaluru, India
 - Experience: SDE-L1 at Aigenthix, backend and DevOps (2025 to 2026). Salesforce intern at Codiot (2025)
 - Studies: B.Tech in Artificial Intelligence, Vijaybhoomi (2023 to 2027)
-- Skills: Go, Python, TypeScript, Solidity, Docker, Kubernetes, Linux, Terraform, AWS, GCP, Postgres, Redis, Kafka, Prometheus, Grafana
+- Skills: Go, Solidity, Docker, Kubernetes, Linux, Terraform, AWS, GCP, Redis, Prometheus, Grafana, OpenTelemetry
 - Email: ${email}
 
 ## Projects
@@ -73,6 +73,7 @@ ${answers.map((x) => `- ${x.q} ${x.a}`).join('\n')}
 - [About Megh Vyas](${SITE}/about/)
 - [All work](${SITE}/work/)
 - [All writing](${SITE}/writing/)
+- [Résumé](${SITE}${resume})
 ${socials.map((s) => `- [${s.label}](${s.href})`).join('\n')}
 
 ## Optional

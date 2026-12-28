@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Tags from '../components/Tags.astro';
 import { PERSON, SITE, answers, crumbs } from '../data/seo';
-import { experience, merged, email } from '../data/site';
+import { experience, merged, email, resume } from '../data/site';
 ---
 <Base type="profile" schema={[{ '@type': 'ProfilePage', url: `${SITE}/about/`, name: 'About Megh Vyas', mainEntity: { '@id': PERSON } }, crumbs(['About', '/about/'])]} title="About Megh Vyas | Cloud Engineer in Bengaluru" description="Megh Vyas is a cloud and platform engineer in Bengaluru who helps software get online and stay online.">
   <h1 class="dsp top">About me</h1>
@@ -14,7 +14,7 @@ import { experience, merged, email } from '../data/site';
   <section class="up" data-reveal>
     <div class="up-l">
       <h2 class="dsp h2">Open source</h2>
-      <p class="lede">I fix bugs in free tools that many companies rely on. These six fixes were accepted and are now part of them.</p>
+      <p class="lede">I fix bugs in free tools that many companies rely on. These {merged.length} fixes were accepted and are now part of them.</p>
     </div>
     <ol class="prs">
       {merged.map((m) => (
@@ -36,7 +36,7 @@ import { experience, merged, email } from '../data/site';
           <p class="xw">{e.when}</p>
           <p class="xb">{e.body}</p>
           {e.tags.length > 0 && <Tags items={e.tags} />}
-          {e.cta && <a class="go" href={`mailto:${email}`}>Email me</a>}
+          {e.cta && <p class="cta"><a class="go" href={`mailto:${email}`}>Email me</a><a class="go" href={resume} target="_blank" rel="noopener">See my r&eacute;sum&eacute;</a></p>}
         </div>
       ))}
     </div>
@@ -71,6 +71,7 @@ import { experience, merged, email } from '../data/site';
   .xt { margin: 0; font-size: 23px; font-weight: 550; line-height: 1.25; }
   .xw { margin: 4px 0 0; color: var(--ink-soft); font-size: 17px; }
   .xb { margin: 10px 0 8px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; }
   @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .up { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 600px) { .cards, .prs, .me { grid-template-columns: minmax(0, 1fr); } .me-pic { width: 190px; } .cards { gap: 24px; } }
 </style>

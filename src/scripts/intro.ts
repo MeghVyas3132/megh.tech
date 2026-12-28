@@ -17,22 +17,22 @@ async function play() {
   addEventListener('keydown', skipNow);
   addEventListener('pointerdown', skipNow);
 
-  await Promise.race([document.fonts.load('800 60px "Noto Serif Display Variable"'), wait(900)]);
-  await pause(350);
+  await Promise.race([document.fonts.load('800 60px "Noto Serif Display Variable"'), wait(400)]);
+  await pause(100);
   for (const l of letters) {
     const key = el.querySelector<HTMLElement>(`[data-key="${l.dataset.ch}"]`);
     key?.classList.add('down');
-    await pause(50);
+    await pause(20);
     l.classList.add('on');
-    await pause(85);
+    await pause(30);
     key?.classList.remove('down');
     // People pause a little around the space bar.
-    await pause(l.dataset.ch === ' ' ? 110 : 45 + Math.random() * 60);
+    await pause(l.dataset.ch === ' ' ? 30 : 10 + Math.random() * 15);
   }
-  await pause(420);
+  await pause(160);
   word.classList.add('done');
   el.classList.add('out');
-  await pause(260);
+  await pause(150);
 
   removeEventListener('keydown', skipNow);
   removeEventListener('pointerdown', skipNow);

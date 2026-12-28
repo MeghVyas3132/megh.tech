@@ -1,4 +1,5 @@
 export const email = 'megh.vyas@yahoo.com';
+export const resume = '/megh-vyas-resume.pdf';
 
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/MeghVyas3132' },
@@ -41,7 +42,7 @@ export const projects: Project[] = [
     color: '#5f8a6a',
     alt: 'Diagram: new code is tested, then shown to 5 percent of visitors and slowly to everyone, while its errors and speed are compared with the old version.',
     body: "Your own private cloud, on a server you already have.",
-    stack: ['Go', 'Docker', 'Caddy', 'Postgres'],
+    stack: ['Go', 'Docker', 'Caddy'],
     intro: "Zyphron turns any Linux server into your own private cloud. You push code to GitHub, and it tests the app, puts it online and keeps it running. If a new version misbehaves, it brings the old one back by itself.",
     how: [
       { k: "Push", t: "You push your code to GitHub. Zyphron tests it and builds it, with nothing extra to set up." },
@@ -80,7 +81,7 @@ export const projects: Project[] = [
     ],
     facts: [
       { n: "4", l: "parts that all start with one command" },
-      { n: "6", l: "health numbers for every site: uptime, errors, p50, p95, p99 and Apdex" },
+      { n: "6", l: "health numbers for every site, like how often it is up and how fast it answers" },
       { n: "1", l: "message for each problem, not fifty" },
     ],
     decisions: [
@@ -108,7 +109,7 @@ export const projects: Project[] = [
     ],
     facts: [
       { n: "$0", l: "is what the attacker could borrow when we replayed a real hack with Floor on" },
-      { n: "31/64", l: "bridge contracts let one message release everything they hold" },
+      { n: "31/64", l: "links between blockchains let one message release everything they hold" },
       { n: "624", l: "lookups your own browser can repeat to check a rating" },
     ],
     decisions: [
@@ -160,6 +161,7 @@ export const merged = [
   { n: 'OpenTelemetry', t: 'Data no longer goes missing without a warning', href: 'https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/53969' },
   { n: 'OpenTelemetry', t: 'Test data is sent on time, not minutes late', href: 'https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/54021' },
   { n: 'Grafana Operator', t: 'Zipped dashboards can no longer use up all the memory', href: 'https://github.com/grafana/grafana-operator/pull/3103' },
+  { n: 'Open Policy Agent', t: 'Hidden characters no longer break the saved file', href: 'https://github.com/open-policy-agent/opa/pull/9817' },
 ];
 
 export const experience = [
@@ -172,6 +174,7 @@ export const experience = [
 // Accordion cards, keyed by post id (file name without the number prefix).
 export const cards: Record<string, { quote: string; name: string; pr: string; ini: string; merged: string }> = {
   'opa-fmt-changed-my-policy': { quote: 'A tidy-up tool should change how code looks. This one changed what it did.', name: 'Open Policy Agent', pr: 'PRs #9716 and #9752, merged', ini: 'OPA', merged: '2026-12-10' },
+  'opa-hidden-characters': { quote: 'It was writing rules that it could not read back.', name: 'Open Policy Agent', pr: 'PR #9817, merged', ini: 'OPA', merged: '2026-12-21' },
   'alloy-fmt-tabwriter': { quote: 'A tool that tidies code was also changing the text inside it.', name: 'Grafana Alloy', pr: 'PR #7947, merged', ini: 'A', merged: '2026-12-15' },
   'tempo-traceql-lexer-scope': { quote: 'Correct searches were being rejected. The fix was one small line.', name: 'Grafana Tempo', pr: 'PR #8610, merged', ini: 'T', merged: '2026-12-11' },
   'otel-spanmetrics-zero-sum': { quote: 'Everything said success. Some of the data never arrived.', name: 'OpenTelemetry', pr: 'PR #53969, merged', ini: 'OT', merged: '2026-12-15' },

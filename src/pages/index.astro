@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Crossword from '../components/Crossword.astro';
 import Plate from '../components/Plate.astro';
 import { PERSON, SITE } from '../data/seo';
-import { timeline, projects, cards } from '../data/site';
+import { timeline, projects, cards, resume } from '../data/site';
 
 const order = Object.keys(cards);
 const posts = (await getCollection('writing')).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
@@ -21,6 +21,7 @@ const [zyphron, ...others] = projects;
       <p class="dsp title">Cloud &amp; platform engineer</p>
       <p class="lede">I help software get online and stay online. I build the servers and tools behind apps, and fix things before users notice.</p>
       <p class="soft place">Cloud, reliability and web3. Based in Bengaluru, India.</p>
+      <p class="cv"><a class="go" href={resume} target="_blank" rel="noopener">See my r&eacute;sum&eacute;</a></p>
     </div>
     <div class="face">
       <img src="/art/me-cover.webp" srcset="/art/me-cover-480.webp 480w, /art/me-cover.webp 686w" sizes="(max-width: 660px) 290px, (max-width: 1160px) 36vw, 410px" alt="Painted portrait of Megh Vyas in glasses, facing the camera" width="686" height="1014" fetchpriority="high" />
@@ -131,6 +132,7 @@ const [zyphron, ...others] = projects;
   .title { font-size: clamp(40px, 4.4vw, 62px); }
   .who-i .lede { margin-top: 18px; }
   .place { margin: 14px 0 0; }
+  .cv { margin: 14px 0 0; }
   .face { margin-top: calc(-1 * (var(--up) + 5.2vw)); }
   .face img { width: 100%; }
   .way-pic img { object-position: 50% 22%; }
