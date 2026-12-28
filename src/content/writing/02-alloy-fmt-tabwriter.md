@@ -3,85 +3,48 @@ title: "The tool that quietly edited my text"
 published: false
 description: "Cleaning up a Grafana Alloy file could change the text inside it. Here is why, and the tiny fix."
 tags: go, grafana, opensource, testing
-series: "Bugs I fixed in CNCF projects"
+series: "Bugs I fixed in open-source tools"
 canonical_url:
 ---
 
-Grafana Alloy has its own config language, and `alloy fmt` formats it the way `gofmt` formats Go. Like `gofmt`, it uses Go's `text/tabwriter` to line up `=` signs in a block:
+Grafana Alloy is a free tool that collects information about how your apps are doing. You tell it what to collect in a settings file, and it has a command that tidies that file and lines everything up.
 
-```alloy
-prometheus.scrape "default" {
-  targets         = [...]
-  scrape_interval = "15s"
-}
-```
-
-I found that the formatter could also change the **contents** of string literals. The fix is merged as [grafana/alloy#7947](https://github.com/grafana/alloy/pull/7947).
+I found that the tidy-up could also change the text **inside** your settings. The fix is now part of the tool: [#7947](https://github.com/grafana/alloy/pull/7947).
 
 ## The bug
 
-Put a tab, a trailing space, a vertical tab (`\v`) or a form feed (`\f`) inside a string literal, quoted or raw, and run `alloy fmt`. You could get:
+Anything you write between quotes is your own text. A tidy-up tool should never touch it. But if that text had a tab or an extra space at the end of a line, this could happen:
 
-- tabs turned into spaces,
-- trailing whitespace inside a multi-line raw string removed,
-- a form feed splitting the string across lines, which in some cases left the file unparseable.
+- tabs turned into spaces
+- spaces at the end of a line disappeared
+- in a few rare cases, the file was broken and could not be opened again
 
-These characters are rare in config files, but they do appear: a regex with a literal tab, a log format, a template. A formatter that rewrites them is changing your config.
+You don't see these characters often, but when they are there, they are usually there for a reason.
 
 ## Why it happened
 
-`text/tabwriter` does not just copy bytes. It reads some of them as instructions:
+To line things up, Alloy uses a helper that reads a tab as "start a new column here". That is right for the space around your text. It is wrong for a tab inside your text, because the helper cannot tell the two apart.
 
-| Byte | What tabwriter does with it |
-|---|---|
-| `\t` | ends a cell (used for alignment) |
-| `\v` | ends a cell, no line break |
-| `\f` | ends the line and flushes the alignment block |
-| `\n` | ends the line |
+There is a way to tell the helper "leave this part alone". Alloy already did that for notes in the file. It just didn't do it for text in quotes.
 
-On top of that, Alloy's printer trims trailing whitespace from each line.
+## My first fix was wrong
 
-All of this is right for the code *around* a string and wrong for the bytes *inside* it. tabwriter has a way out: any text between two `tabwriter.Escape` bytes (`0xff`) is passed through untouched. Alloy's printer already used it for comments. String literals just weren't getting the same treatment.
+My first idea was to mark the whole text as "leave this alone". All the tests passed.
 
-## The first fix was wrong
+Then I compared the old and new versions on every file I could find. Text that covered several lines now confused the helper, and the notes next to it were no longer lined up.
 
-My first idea was a one-liner: send literals down the same escaped path as comments (`isLit = true`). Unit tests passed.
+## The fix that worked
 
-Then I compared the new formatter against the old one over every input I could find, and a review pass flagged two regressions:
-
-1. A multi-line raw string became one big escaped block, so tabwriter could no longer see the newlines inside it. Comments on the lines next to it lost their alignment.
-2. The printer counts lines to place comments. With `\f` escaped, its line count drifted.
-
-So "escape everything" broke the layout around the string.
-
-## The fix that shipped
-
-A new `writeLiteral` escapes each line of the literal on its own and leaves the real `\n` bytes outside the escape:
-
-```go
-lines := strings.Split(s, "\n")
-for i, line := range lines {
-    if i > 0 {
-        p.output = append(p.output, '\n')
-    }
-    p.output = append(p.output, tabwriter.Escape)
-    p.output = append(p.output, line...)
-    p.output = append(p.output, tabwriter.Escape)
-}
-```
-
-tabwriter still sees where each line ends, so alignment works as before. Everything else inside the string is protected. Only `\n` moves the line counter, so a `\f` in a string is just a byte.
+Mark each line of the text by itself, not the whole block. The helper can still see where each line ends, so everything lines up, and nothing inside the text changes.
 
 ## How I checked it
 
-- New golden test files with real tab, `\v`, `\f` and trailing-space bytes. (A note for reviewers: don't open them in an editor that strips whitespace.)
-- 1,656 existing inputs (golden files, parser test data, fuzz corpus) format byte-for-byte the same as before, except where the old formatter changed a string.
-- 27.8 million fuzz inputs through format-then-parse. The evaluated values never changed, and the six form-feed cases that the old formatter turned into invalid files now parse.
+- I ran 1,656 existing files through the old and new versions. They came out the same, except where the old one had changed someone's text.
+- I also tried 27.8 million random files made by a computer. The meaning never changed.
 
-## What I took away
+## What I learned
 
-- `text/tabwriter` is a layout engine, not a pass-through writer. Any user data you send through it needs `tabwriter.Escape`.
-- The fix that passes unit tests is not always the fix. Comparing old and new output over a large corpus caught what the tests didn't.
-- A fix should change only the broken cases. "Byte-identical on everything else" made the review easy.
+- **Passing tests does not always mean it works.** Comparing old and new on lots of real files showed me what the tests missed.
+- **A good fix changes only what is broken.** Because everything else stayed the same, the fix was easy to accept.
 
-Thanks to @dehaansa for reviewing and merging.
+Thanks to @dehaansa for checking it and adding it.

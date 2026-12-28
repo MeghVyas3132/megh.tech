@@ -3,53 +3,40 @@ title: "Everything said success, but data was missing"
 published: false
 description: "OpenTelemetry reported that all was fine while some numbers were thrown away. The fix was one line."
 tags: opentelemetry, go, observability, sre
-series: "Bugs I fixed in CNCF projects"
+series: "Bugs I fixed in open-source tools"
 canonical_url:
 ---
 
-This one started with a metric that shouldn't have been moving. In a test cluster, `otelcol_exporter_prometheusremotewrite_failed_translations` kept going up while every export reported success. The fix is merged in OpenTelemetry Collector Contrib as [#53969](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/53969).
+OpenTelemetry is a free tool that many companies use to keep an eye on their apps. It collects numbers, like how many people used a page and how long it took, and sends them somewhere you can see them.
 
-## Background: the initial zero point
+I found that some of those numbers were being thrown away without any warning. The fix was one line, and it is now part of the tool: [#53969](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/53969).
 
-The `spanmetrics` connector turns spans into metrics: request counts and duration histograms per service and operation.
+## The clue
 
-A recent change ([#52443](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/52443)) made it send a zero point when a new series appears, before the first real value. That gives Prometheus a starting point, so `rate()` and `increase()` count the first requests instead of missing them. A good idea.
+I was running a small test setup. Everything said "success". But one counter in the background kept going up, and it should have stayed at zero. It was counting numbers that could not be passed on.
 
-## The bug
+## What was going wrong
 
-For explicit-bucket histograms, the zero point sets both count and sum to zero. For **exponential** histograms, it set the timestamp and scale but never called `SetSum`.
+When OpenTelemetry starts counting something new, it first sends a zero. That is a good idea, because it gives you a clear starting point.
 
-In OTLP, a histogram's sum is optional. The Prometheus Remote Write exporter needs it, so it rejects these points with `sum is not set`. The rejection is counted as a failed translation, not as a failed export, which is why every export still said success.
+There are two ways to send that zero. One of them filled in every field. The other left one field empty: the total.
 
-The fix is one line:
+The next tool in line needs that total. When it was empty, it threw the whole thing away. The error was only counted in that one quiet counter, so everything else still said "success".
 
-```go
-dp.SetStartTimestamp(startTimestamp)
-dp.SetTimestamp(timestamp)
-dp.SetScale(e.histogram.Scale())
-dp.SetSum(0)
-```
+## The fix
 
-## Why the test didn't catch it
+Fill in the empty field with a zero. One line.
 
-The existing test checked:
+## Why nobody noticed
 
-```go
-assert.Equal(t, 0.0, dp.Sum())
-```
+There was already a test for this. It asked, "Is the total zero?" The trouble is that an empty field also answers "zero", so the test passed even when the field was missing.
 
-That passes with or without the fix. In pdata, `Sum()` returns `0` when the sum isn't set, so "sum is zero" and "sum is missing" look the same through that getter. The test I added checks the thing that actually matters:
+My new test asks a better question: "Is the total filled in at all?" It fails without the fix and passes with it.
 
-```go
-assert.True(t, dp.HasSum())
-```
+## What I learned
 
-It fails on main and passes with the fix. I also ran the connector's output through the Prometheus Remote Write translation for both v1 and v2: main returns `sum is not set`, the fix doesn't.
+- **Empty and zero are not the same.** If they look the same in your test, the test cannot help you.
+- **"Sent" does not mean "arrived".** Keep an eye on the quiet counters too, not only the error messages.
+- **When two things should match, put them side by side.** That is how I saw the missing line.
 
-## What I took away
-
-- **Optional fields need presence checks.** When a getter returns a zero value for "not set", asserting on the value proves nothing. Test `HasX()`.
-- **"Export succeeded" is not "data arrived".** Translation failures, dropped points and partial successes each have their own metric. Watch the failure counters of every exporter, not only the error logs.
-- **When two code paths should match, diff them.** The explicit and exponential histogram paths were written side by side. Reading them next to each other is how the missing line showed up.
-
-Thanks to @iblancasa for the review and @songy23 for merging.
+Thanks to @iblancasa for checking it and @songy23 for adding it.

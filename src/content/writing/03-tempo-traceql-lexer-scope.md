@@ -3,65 +3,46 @@ title: "Correct searches that failed, and a one-line fix"
 published: false
 description: "Some correct searches in Grafana Tempo were rejected because it forgot to reset one small thing."
 tags: go, grafana, observability, opensource
-series: "Bugs I fixed in CNCF projects"
+series: "Bugs I fixed in open-source tools"
 canonical_url:
 ---
 
-TraceQL is the query language of Grafana Tempo. This post is about a bug where valid queries failed to parse, and a fix that was three lines including a comment: [grafana/tempo#8610](https://github.com/grafana/tempo/pull/8610).
+Grafana Tempo is a free tool that shows the path a request takes through an app, so you can find the slow part. You find things in it by typing a search.
 
-## Scopes in TraceQL
-
-Attributes in TraceQL have a scope:
-
-- `span.http.method` is a span attribute
-- `resource.service.name` is a resource attribute
-- `parent.span.foo` is an attribute on the parent span
-
-You can also write an attribute with a leading dot and no scope, like `.http.method`, and Tempo looks in both span and resource. That means `.span.x` is an **unscoped** attribute whose name is `span.x`. The `span.` there is part of the name, not a scope.
+Some searches that were written correctly gave an error. The fix was one small line, and it is now part of the tool: [#8610](https://github.com/grafana/tempo/pull/8610).
 
 ## The bug
 
-These queries are valid, but they failed to parse:
+In a search, you can ask about a step, or about the step before it, which is called the parent. You can also ask for two things at once.
 
-```traceql
-{ parent.a = 1 && .resource.x = 2 }
+Each half of my search worked when I tried it alone. Together, they failed:
+
+```
 { parent.a = 1 && .span.x = 2 }
-{ parent.a = 1 } && { .span.x = 2 }
-{ parent.a = 1 } | select(.span.x)
 ```
 
-Remove `parent.a = 1` and each of them works. So something about `parent.` was affecting the rest of the query.
+If I took out the part about the parent, the rest worked again. So the first half was somehow breaking the second half.
 
 ## Why it happened
 
-The lexer keeps a little state while it reads an attribute. When it sees `parent.`, it sets `currentScope` to `PARENT_DOT`, so that a following `span.` or `resource.` is read as a scope (`parent.span.foo`).
+Tempo reads a search from left to right. When it sees the word "parent", it makes a small note to itself: "we are talking about the parent now".
 
-When the attribute ended, the lexer cleared `parsingAttribute` but never cleared `currentScope`. So the parent state stayed set for the rest of the query. When the lexer later reached `.span.x`, it still thought it was inside a `parent.` attribute, read `span.` as a scope token, and the parser got a token it didn't expect.
+It never crossed out that note. When it reached the second half, it still thought we were talking about the parent, got confused and gave an error.
 
 ## The fix
 
-Reset the scope when the attribute ends:
-
-```go
-if l.parsingAttribute && !isAttributeRune(l.Peek()) {
-    l.parsingAttribute = false
-    // reset the scope so a finished parent. attribute doesn't make a later
-    // .span.x or .resource.x read as a scoped attribute
-    l.currentScope = 0
-    return END_ATTRIBUTE
-}
-```
-
-The tests cover span and resource attributes after a parent attribute, a later spanset, and `select()`. All four fail on main and pass with the fix. The existing parent forms (`parent.span.foo`, `parent.resource.foo.bar`, `parent."span.foo"`) still work.
-
-The automated Copilot review asked for one more thing: the same cases through `ParseLenient`, the lenient parser Tempo uses for autocomplete, since it shares the lexer. I added two cases there. @stoewer reviewed and merged it.
+Cross out the note when that part of the search ends. That is the one line.
 
 ## How I knew it was safe
 
-A three-line change in a lexer can still break a lot, so I ran a differential test: 200,000 generated queries through the old and new parser. The only difference was that queries the old parser wrongly rejected now parse. Every query that parsed before parses to the same thing. The TraceQL package and its 18 dependent packages pass.
+A small change in the wrong place can still break a lot. So I made 200,000 searches and ran them through the old and new versions.
 
-## What I took away
+The only difference was that correct searches which used to fail now work. Every search that worked before still gives the same result.
 
-- **Lexer state needs a clear owner and a clear end.** `currentScope` was set in one place and never reset, so it leaked into the next attribute. When you add a state flag, write down where it gets cleared.
-- **Small fixes still deserve big checks.** The diff was tiny; the confidence came from the differential test, not the diff size.
-- While working on this I found a second, separate bug: `parent."span.foo"` was printed back without quotes, so it re-parsed as something else. I reported that one as [grafana/tempo#8611](https://github.com/grafana/tempo/issues/8611), since it touches code another open PR was changing.
+## What I learned
+
+- **If you make a note, decide when to cross it out.** Many bugs come from something old that was never cleared.
+- **Small fixes still need big checks.** I trusted this one because of the 200,000 searches, not because it was short.
+- **One bug often leads to another.** While working on this I found a second one and [reported it](https://github.com/grafana/tempo/issues/8611).
+
+Thanks to @stoewer for checking it and adding it.
